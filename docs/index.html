@@ -115,6 +115,9 @@ canvas{display:block;touch-action:none}
 .chip.lay{color:var(--ink);border-color:var(--brass)}
 .chip.act{color:var(--ink);border-color:var(--ink-3)}
 .chip.act[aria-pressed="true"]{background:#c9a45c;color:#1b2530;border-color:#c9a45c;font-weight:600}
+#toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);z-index:30;background:#202b36;border:1px solid var(--brass);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
 /* org */
 #orgView{overflow:auto;-webkit-overflow-scrolling:touch}
 #orgTree{padding:8px 10px 28px}
@@ -259,6 +262,7 @@ ol.track li.loss b{font-weight:600}
       <ul id="divList"></ul>
     </section>
     <div id="tip"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
     <div id="fltPill"><span id="fltText"></span><button id="fltClear" aria-label="絞り込みを解除">×</button></div>
     <div id="selPill"><button id="pillOpen" aria-label="詳細を開く"></button><button id="pillClear" aria-label="選択を解除">×</button></div>
   </main>
@@ -298,6 +302,7 @@ ol.track li.loss b{font-weight:600}
   <p><b>騎兵・砲兵・戦車ほか</b>（41個）は、師団に属さない旅団・団級の部隊を五角形の印で示します。騎兵集団と騎兵第1〜第4旅団、野戦重砲兵旅団と軍砲兵（第1〜第12砲兵司令部）、戦車団・教導戦車旅団・独立戦車第1〜第9旅団、海上機動第1〜第4旅団・機動第1旅団・船舶司令部です。1945年まで残った部隊は「主要部隊略歴表（旅団の部）」で編成と作戦場所を確かめ、日中戦争期の動員と復員の時期は「支那事変動員部隊調査表」、軍砲兵（第1〜第12砲兵司令部）の編成と隷属の移り変わりは「単一部隊概見表 昭和19年8月以降」、本土での所在は「陸軍部隊（主として内地）調査表」（いずれもアジア歴史資料センター所蔵）で確かめました。所在の細かな移り変わりは日本語版Wikipediaの部隊・連隊記事と各作戦の戦闘序列から組み立てています。砲兵は旅団級の記録が乏しく、解隊時期を推定したものや所在を仮に置いたものは、詳細にその旨を書いています。支那事変動員部隊調査表に載る1941年の砲兵団（第1・第9・第10・第11・第14・第19・第20・第51）と野戦高射砲司令部・攻城砲兵司令部は、その後の所在を追えないため収録していません。</p>
   <p><b>編制の濃淡</b>は、歩兵・近衛・戦車師団を編成の経緯で10の区分に分け、それを4段にまとめて、印の大きさと濃さ、立体の線の明るさに反映したものです。濃く大きいのが常設・特設・1943年までの新設師団と戦車師団、次が1943〜44年に本土で新設された師団と本土決戦の機動打撃師団、薄いのが中国の治安師団と島嶼守備隊などからの改編、いちばん薄いのが1944〜45年の満洲・朝鮮の現地編成と本土決戦の沿岸配備師団です。区分は黄力民「日本陸軍師団組建与編組分類」の分類によりました。左上の小さな図は、歩兵・戦車師団の数をこの4段に分けて月ごとに積み上げたもので、1944年以降に数が急に増えた分のほとんどが薄い段だとわかります。ただし、これは編成の経緯による目安で、実際の戦力を測ったものではありません。常設師団でもガダルカナル島の後の第2師団のように消耗しきったものがあり、逆に新設でも装備のよい師団がありました。損耗による変化は反映していません。</p>
   <p><b>表示</b>ボタンから、勢力圏・前線、作戦・戦闘の印、主要鉄道、赤い破線、編制の濃淡、左上の師団数の図を個別に出し入れできます。「すっきり」は部隊の印だけを残す設定で、1944〜45年の本土や中国のように印が込み合う時期に使ってください。もう一度押すと元の表示に戻ります。最初は鉄道を消した「標準」で開きます。選んだ設定はこの端末に保存されます。</p>
+  <p><b>リンクを共有</b>を押すと、いま見ている年月・選んでいる部隊や作戦・表示の切り替えをそのまま開けるリンクができます（スマホでは共有メニュー、パソコンではコピー）。アドレス欄の「#」以降にも同じ状態が入っているので、ブックマークにも使えます。</p>
   <p><b>主要鉄道</b>は、満鉄・京漢線・津浦線・粤漢線・泰緬鉄道などの幹線を、駅の間を直線でつないだ概略で描いたものです。開通の年月がはっきりしている路線は開通後だけを表示しています。<b>赤い破線</b>は、輸送船団が撃沈されるなどして輸送中に大損害を受けた海上移動です（竹一船団、ビスマルク海海戦、松輸送、ヒ81船団、富山丸など12件）。師団を選ぶと、所在の推移にその内容が出ます。</p>
   <p><b>勢力圏と前線</b>は、日本領（内地・朝鮮・台湾・樺太・南洋群島など）、占領地、満洲国や仏印のような勢力下の地域を、時期ごとの区画として塗り分けたものです。金色の実線は陸上の勢力境界で、満洲とソ連・モンゴルの国境も含みます。破線は1942年夏の最大進出線と、1943年9月に定めた絶対国防圏です。中国の占領地は実際には都市と鉄道を押さえた「点と線」の支配で、面として塗った範囲すべてを確保していたわけではありません。区画の境界は概略です。</p>
   <p>主な出典：Wikipedia日本語版「大日本帝国陸軍師団一覧」と各師団の記事、「第三次兵備」、アジア歴史資料センターのグロッサリーと、同センター所蔵の「主要部隊略歴表（師団の部・旅団の部）昭和20年8月15日現在」（Ref.C13070925700, C12121058800ほか）・「主要部隊長参謀一覧表 昭和20年3月」。不足分は一般的な戦史の知見で補っています。第53航空師団・第20／第30戦闘飛行集団は所在を確かめられなかったため収録していません。</p>
@@ -413,9 +418,9 @@ let savedLayers=null;
 function lsGet(){try{return JSON.parse(localStorage.getItem('rikugun.layers')||'null')}catch(e){return null}}
 function lsSet(){try{localStorage.setItem('rikugun.layers',JSON.stringify(Object.fromEntries(LKEYS.map(k=>[k,S[k]]))))}catch(e){}}
 function presetOf(){for(const [n,p] of Object.entries(PRESET))if(LKEYS.every(k=>p[k]===S[k]))return n;return null}
-function applyLayers(){document.getElementById('qwrap').style.display=S.chart?'':'none';document.getElementById('qlegend').style.display=S.qual?'':'none';
+function applyLayers(noSave){document.getElementById('qwrap').style.display=S.chart?'':'none';document.getElementById('qlegend').style.display=S.qual?'':'none';
   document.querySelectorAll('#layers input[data-l]').forEach(x=>x.checked=S[x.dataset.l]);const pn=presetOf();document.querySelectorAll('#layers .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pn));
-  cleanChip.setAttribute('aria-pressed',pn==='clean');lsSet();if(C)C.layers()}
+  cleanChip.setAttribute('aria-pressed',pn==='clean');if(!noSave)lsSet();if(C)C.layers()}
 function setLayers(o,keepSaved){if(!keepSaved)savedLayers=null;Object.assign(S,o);applyLayers();render()}
 const layerChip=document.createElement('button');layerChip.className='chip lay';layerChip.setAttribute('aria-expanded','false');layerChip.textContent='表示 ▾';
 const cleanChip=document.createElement('button');cleanChip.className='chip act';cleanChip.setAttribute('aria-pressed','false');cleanChip.textContent='すっきり';
@@ -448,7 +453,7 @@ play.onclick=()=>{S.playing?stop():start()};
 const SPEEDS=[0.25,0.5,0.75,1,2,4];speedB.onclick=()=>{S.speed=SPEEDS[(SPEEDS.indexOf(S.speed)+1)%SPEEDS.length];speedB.textContent='×'+S.speed};
 let lastTs=0;
 function start(){if(S.t>=TMAX)S.t=0;S.playing=true;play.textContent='❚❚';play.setAttribute('aria-label','一時停止');lastTs=performance.now();requestAnimationFrame(tick)}
-function stop(){S.playing=false;play.textContent='▶';play.setAttribute('aria-label','再生')}
+function stop(){S.playing=false;writeHash();play.textContent='▶';play.setAttribute('aria-label','再生')}
 function tick(ts){if(!S.playing)return;const dt=Math.min(.1,(ts-lastTs)/1000);lastTs=ts;S.t=Math.min(TMAX,S.t+dt*3*S.speed);slider.value=Math.round(S.t);render();if(S.t>=TMAX){stop();return}requestAnimationFrame(tick)}
 
 // ================= 2D MAP =================
@@ -607,7 +612,7 @@ function showCluster(cl){S.pane='cluster';const st=stateAt(cl.items[0],S.t);seal
   sSub.textContent=`${fmt(Math.round(S.t))}・${cl.items.length}個`;
   sBody.innerHTML='<div id="cluster"><ul>'+cl.items.sort((a,b)=>a.i-b.i).map(d=>{const s=stateAt(d,S.t);return `<li><button data-i="${d.i}"><span class="dot" style="background:${GCOL[s.g]}"></span><span class="nm" style="font-size:15px">${d.n}</span><span class="sub" style="margin-left:auto">${s.p}・${d.c}</span></button></li>`}).join('')+'</ul></div>';
   sBody.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>select(+b.dataset.i));sheet.classList.add('open');document.body.classList.add('sheet-open');sBody.scrollTop=0}
-function showEvent(ev){S.ihq=false;S.pane='ev';sealHTML(sSeal,KSH[ev.k]||'✸');sSeal.className='seal';sName.textContent=ev.n;sSub.textContent=`${ev.k||'作戦'}・${fmt(ev.s)}${ev.e>ev.s?'〜'+fmt(ev.e):''}・${ev.p}`;
+function showEvent(ev){S.ihq=false;S.pane='ev';S.evCur=ev;sealHTML(sSeal,KSH[ev.k]||'✸');sSeal.className='seal';sName.textContent=ev.n;sSub.textContent=`${ev.k||'作戦'}・${fmt(ev.s)}${ev.e>ev.s?'〜'+fmt(ev.e):''}・${ev.p}`;
   sBody.innerHTML=`<p class="summary">${ev.x}</p><h3>参加した部隊（${ev.d.length}）</h3><div id="cluster"><ul>`+ev.d.map(id=>{const d=byId[id];const st=stateAt(d,ev.s)||stateAt(d,ev.e);return `<li><button data-i="${d.i}"><span class="dot" style="background:${st?GCOL[st.g]:'#555'}"></span><span class="nm" style="font-size:15px">${d.n}</span><span class="sub" style="margin-left:auto">${d.c&&d.c!=='―'?d.c:''}</span></button></li>`}).join('')+'</ul></div>';
   sBody.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>select(+b.dataset.i,true));if(S.t<ev.s||S.t>ev.e){S.t=ev.s;slider.value=ev.s}sheet.classList.add('open');document.body.classList.add('sheet-open');sBody.scrollTop=0;render()}
 const IHQ_ORG=[['参謀本部','作戦・用兵を担う統帥の機関。大本営陸軍部の中核',['参謀総長','参謀次長','第1部長（作戦）','作戦課長']],['陸軍省','予算・編制・人事など軍政を担う',['陸軍大臣','陸軍次官','軍務局長','人事局長','兵務局長']],['教育総監部','教育と兵科の監督',['教育総監']],['陸軍航空総監部','航空の教育（1938年12月〜1945年4月）',['陸軍航空総監']]];
@@ -859,6 +864,7 @@ function render(typesChanged){
   if(S.ihq&&sheet.classList.contains('open')&&Math.round(S.t)!==render._it){render._it=Math.round(S.t);const sc=sBody.scrollTop;showIHQ._noRender=1;showIHQ();sBody.scrollTop=sc}
   if(S.sel!=null&&sheet.classList.contains('open')&&!S.playing)renderSheet();
   else if(S.sel!=null&&S.playing&&Math.round(S.t)!==render._lt){render._lt=Math.round(S.t);renderSheet()}
+  writeHash();
 }
 // tabs
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
@@ -875,9 +881,39 @@ document.getElementById('aboutBtn').onclick=()=>document.getElementById('about')
 document.getElementById('aboutClose').onclick=()=>document.getElementById('about').classList.remove('open');
 document.getElementById('about').onclick=e=>{if(e.target.id==='about')e.currentTarget.classList.remove('open')};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){S.t=Math.min(TMAX,Math.round(S.t)+1);slider.value=S.t;render()}else if(e.key==='ArrowLeft'){S.t=Math.max(0,Math.round(S.t)-1);slider.value=S.t;render()}else if(e.key===' '){e.preventDefault();S.playing?stop():start()}else if(e.key==='Escape'){sheet.classList.remove('open');document.getElementById('about').classList.remove('open')}});
-// initial: 1941年12月
+// ---- URL（見ている状態を共有する）
+const LCODE={sphere:'s',ev:'e',rail:'r',loss:'l',qual:'q',chart:'c'};
+const PAGES_URL='https://s2202-3099.github.io/rikugun-shidan-map/docs/';
+let hashT=0,lastHash='';
+function stateHash(){const p=new URLSearchParams();const [y,m]=ym(Math.round(S.t));p.set('t',y+'-'+String(m).padStart(2,'0'));if(S.view!=='map')p.set('v',S.view);
+  const open=sheet.classList.contains('open');
+  if(S.pane==='ev'&&open&&S.evCur)p.set('ev',S.evCur.n);else if(S.ihq&&open)p.set('hq','1');else if(S.sel!=null)p.set('u',divs[S.sel].id);
+  if(S.army)p.set('a',S.army);
+  if(presetOf()!=='std')p.set('l',LKEYS.map(k=>LCODE[k]+(S[k]?1:0)).join(''));
+  return p.toString()}
+function flushHash(){if(S.playing)return;const h=stateHash();if(h===lastHash)return;lastHash=h;try{history.replaceState(null,'','#'+h)}catch(e){}}
+function writeHash(){clearTimeout(hashT);hashT=setTimeout(flushHash,350)}
+function readHash(){const h=location.hash.slice(1);if(!h)return false;const p=new URLSearchParams(h);
+  const tt=p.get('t');if(tt&&/^\d{4}-\d{2}$/.test(tt)){const [y,m]=tt.split('-').map(Number);S.t=Math.max(0,Math.min(TMAX,(y-1931)*12+m-9));slider.value=S.t}
+  const l=p.get('l');if(l){const o={};for(const k of LKEYS){const mm=l.match(new RegExp(LCODE[k]+'([01])'));if(mm)o[k]=mm[1]==='1'}Object.assign(S,o);applyLayers(true)}
+  const a=p.get('a');if(a&&HQBY[a])setArmy(a);
+  const v=p.get('v');if(v&&['cube','org','list'].includes(v))document.querySelector(`nav button[data-v=${v}]`).click();
+  const u=p.get('u'),ev=p.get('ev');
+  if(ev){const e=EVS.find(x=>x.n===ev);if(e)showEvent(e)}else if(p.get('hq'))showIHQ();else if(u&&byId[u])select(byId[u].i,true);
+  lastHash=h;return true}
+addEventListener('hashchange',()=>{if(location.hash.slice(1)!==lastHash){readHash();render(true)}});
+const toast=document.getElementById('toast');let toastT=0;
+function showToast(m){toast.textContent=m;toast.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('on'),2400)}
+const shareChip=document.createElement('button');shareChip.className='chip act';shareChip.textContent='リンクを共有';
+shareChip.onclick=async()=>{clearTimeout(hashT);lastHash='';flushHash();const h=stateHash();
+  const url=/github\.io$/.test(location.hostname)?location.href.split('#')[0]+'#'+h:PAGES_URL+'#'+h;
+  const d=S.pane==='ev'&&S.evCur?S.evCur.n:S.sel!=null?divs[S.sel].n:'';const title=`日本陸軍 師団所在図 ${fmt(Math.round(S.t))}${d?'・'+d.replace(/（.*?）/,''):''}`;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);showToast('この画面へのリンクをコピーしました')}catch(e){prompt('このリンクをコピーしてください',url)}};
+cleanChip.after(shareChip);
+// initial: 1941年12月（URLに状態があればそれを開く）
 S.t=123;slider.value=123;
-resize();render(true);
+resize();readHash();render(true);
 })();
 </script>
 </body>
