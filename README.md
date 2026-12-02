@@ -10,7 +10,7 @@
 - `data/` … 元データ
   - 所在：師団 `div*.txt`、軍司令部 `units_hq.txt`、独立混成旅団 `units_brig.txt`、騎兵・砲兵ほか `units_arm.txt`
   - 上級部隊：`oob.txt`（師団）、`armies.txt`（軍・方面軍の上下関係）
-  - 作戦・戦闘 `events.txt`、地名と座標 `places.txt`、主要鉄道 `rail.txt`、海上輸送で大損害を受けた移動 `sealoss.txt`、連隊 `units_reg.txt`
+  - 作戦・戦闘 `events.txt`、地名と座標 `places.txt`、主要鉄道 `rail.txt`、海上輸送で大損害を受けた移動 `sealoss.txt`、連隊 `units_reg.txt`、作戦・戦いの上下関係 `ev_parent.txt`、地図の地名ラベルだけに使う地名 `places_label.txt`
   - 人事：`cmd.json`（師団長）、`staff.json`・`staff_add.txt`（司令官・参謀）、`ihq.json`（陸軍中央）
   - `data.json` は `build_data.py` が作る中間ファイル
 - `scripts/` … ページと表を作るスクリプト

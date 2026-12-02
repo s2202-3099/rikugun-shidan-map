@@ -195,8 +195,8 @@ for r in ws.iter_rows(min_row=2,min_col=3,max_col=4):
     for c in r:
         if isinstance(c.value,datetime.date):c.number_format=MF
 # 7 作戦
-rows=[[e['n'],e.get('k','作戦'),ym(e['s']),ym(e['e']),e['p'],PL[e['p']][2],'、'.join(byId[x]['n'] for x in e['d'] if byId[x]['t']!='hq') or None,'、'.join(byId[x]['n'] for x in e['d'] if byId[x]['t']=='hq') or None,e['x']] for e in sorted(EV,key=lambda e:(e['s'],e['e']))]
-ws=sheet('作戦・戦闘',['名称','区分','開始','終了','地点','地域','参加した師団・旅団・支隊','指揮した軍','概要'],rows,{'A':28,'B':7,'C':10,'D':10,'E':12,'F':11,'G':50,'H':22,'I':50})
+rows=[[e['n'],e.get('k','作戦'),ym(e['s']),ym(e['e']),e['p'],PL[e['p']][2],'、'.join(byId[x]['n'] for x in e['d'] if byId[x]['t']!='hq') or None,'、'.join(byId[x]['n'] for x in e['d'] if byId[x]['t']=='hq') or None,e['x'],e.get('u')] for e in sorted(EV,key=lambda e:(e['s'],e['e']))]
+ws=sheet('作戦・戦闘',['名称','区分','開始','終了','地点','地域','参加した師団・旅団・支隊','指揮した軍','概要','上位の作戦'],rows,{'A':28,'B':7,'C':10,'D':10,'E':12,'F':11,'G':50,'H':22,'I':50,'J':24})
 for r in ws.iter_rows(min_row=2,min_col=3,max_col=4):
     for c in r:c.number_format=MF
 for r in ws.iter_rows(min_row=2,min_col=7,max_col=9):

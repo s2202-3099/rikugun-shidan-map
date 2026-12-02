@@ -249,7 +249,27 @@ for l in open(ROOT+'/data/rail.txt',encoding='utf-8'):
     ts=0 if not a0 else (int(a0[:4])-1931)*12+int(a0[5:])-9
     te=999 if not b0 else (int(b0[:4])-1931)*12+int(b0[5:])-9
     RAIL.append(dict(n=nm_,s=max(0,ts),e=te,p=[[float(v) for v in q.split(',')] for q in pts.split(';')]))
+# 作戦・戦いの上下関係（地図を拡大すると上位の作戦を子の戦いに分けて出す）
+_EVN={e['n']:e for e in EV}
+for l in open(ROOT+'/data/ev_parent.txt',encoding='utf-8'):
+    l=l.strip()
+    if not l or l.startswith('#'):continue
+    ch,pa=l.split('|');assert ch in _EVN and pa in _EVN,(ch,pa);_EVN[ch]['u']=pa
+# 地名ラベル：[名称,緯度,経度,段]。段1=少し拡大で出る主要都市、段2=さらに拡大、段3=大きく拡大
+TIER1=set("""東京 大阪 名古屋 京都 福岡 札幌 広島 仙台 金沢 熊本 京城 平壌 釜山 新京 奉天 ハルビン チチハル ハイラル 牡丹江 佳木斯 錦州 承徳 北京 天津 張家口 包頭 太原 済南 青島 徐州 鄭州 開封 洛陽 上海 南京 杭州 漢口 九江 南昌 長沙 宜昌 衡陽 桂林 柳州 南寧 広東 香港 福州 汕頭 海口 台北 台南 豊原 マニラ ダバオ ハノイ サイゴン バンコク ラングーン マンダレー シンガポール クアラルンプール バタビア スラバヤ パレンバン ラバウル サイパン島 グアム島 トラック諸島 パラオ ガダルカナル島 硫黄島 沖縄本島 ウェワク ホーランジア""".split())
+_use={}
+for d in divs:
+    for _t,_p in d.get('tr',[]):_use[_p]=_use.get(_p,0)+1
+for e in EV:_use[e['p']]=_use.get(e['p'],0)+1
+LAB=[]
+for n,(la,lo) in P.items():
+    LAB.append([n,la,lo,1 if n in TIER1 else 2 if _use.get(n,0)>=3 else 3])
+for l in open(ROOT+'/data/places_label.txt',encoding='utf-8'):
+    l=l.strip()
+    if not l or l.startswith('#'):continue
+    n,la,lo,tr=l.split(',');LAB.append([n,float(la),float(lo),int(tr)])
+LAB.sort(key=lambda r:r[3])
 places={n:[P[n][0],P[n][1],REG[n]] for n in sorted(used)}
-json.dump({'ihq':json.load(open(ROOT+'/data/ihq.json',encoding='utf-8')),'events':EV,'arm':ob['arm'],'divs':divs,'places':places,'regions':list(R.keys()),'rail':RAIL,'regs':REG_},open(ROOT+'/data/data.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump({'ihq':json.load(open(ROOT+'/data/ihq.json',encoding='utf-8')),'events':EV,'arm':ob['arm'],'divs':divs,'places':places,'regions':list(R.keys()),'rail':RAIL,'regs':REG_,'lab':LAB},open(ROOT+'/data/data.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(divs),'divs',len(places),'places')
 from collections import Counter; print(Counter(d['t'] for d in divs))
