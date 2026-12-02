@@ -240,7 +240,7 @@ ol.track li.loss b{font-weight:600}
       <ul id="legendList"></ul>
       <div class="shape"><span class="sw area"></span>日本の支配地域（占領地・勢力下を含む）<br><span class="sw front"></span>前線（陸上の勢力境界）<br><span class="sw perim"></span>最大進出線・絶対国防圏</div>
       <div class="shape" id="qlegend">編制区分（濃く大きいほど充実）<ul id="qList" style="margin:4px 0 0"></ul></div>
-      <div class="shape"><span class="sw rail"></span>主要鉄道（概略）<br><span class="sw loss"></span>輸送中に大損害を受けた海上移動</div>
+      <div class="shape"><span class="sw rail"></span>主要鉄道（点線は日本側が押さえていない区間）<br><span class="sw loss"></span>輸送中に大損害を受けた海上移動</div>
       <div class="shape">● 歩兵・近衛 ◆ 戦車 ▲ 飛行・挺進 ■ 高射・教導<br>⬢ 独立混成旅団 ⬟ 騎兵・砲兵・戦車ほか ○ 支隊・派遣隊<br>⚑ 軍・方面軍司令部（四角い旗は総軍）<br>✸ 作戦・戦闘（期間中に表示）　数字は同地点の部隊数</div>
     </details>
     <section class="view on" id="mapView"><canvas id="mapCanvas" aria-label="師団所在地図"></canvas><div class="hint" id="mapHint">点をタップで師団を表示・ピンチで拡大</div></section>
@@ -300,10 +300,10 @@ ol.track li.loss b{font-weight:600}
   <p><b>編制</b>タブは、選んだ年月に各師団がどの軍・方面軍の下にいたかを樹形図で示します。名前の横の「地図で見る」で、その隷下だけを地図と立体に出せます。上級部隊の推移はWikipediaの記事本文と一般的な戦史から組み立てた概略で、軍と方面軍の上下関係も主要な改編だけを反映しています。師団の詳細には、歴代師団長と歴代参謀長（各記事の「歴代師団長」「歴代参謀長」節から抽出）、派出した支隊、参加した作戦も載せました。<b>支隊・派遣隊</b>は元の師団から枝分かれする白抜きの点と破線、<b>作戦・戦闘</b>（205件）は期間中だけ地図に出る金色の印で示します。一覧タブの「作戦・戦闘」に切り替えると、年代順・地域順に並べたり、部隊名や地名で探したりできます。</p>
   <p><b>軍・方面軍</b>（103個）は司令部の所在を旗の印で、<b>独立混成旅団</b>（128個）は六角形の印で示します。旗は棒の根元が所在地で、四角い旗が総軍、燕尾の旗が方面軍・軍・航空軍です。司令部を選ぶと、その年月に直轄していた部隊と、歴代の司令官・参謀長・参謀副長・高級参謀などが一覧できます。人事は日本語版Wikipediaの各軍の記事の人事節から抽出し、関東軍・小笠原兵団・パラオ地区集団の司令官は一般的な戦史から補いました。台湾軍・支那駐屯軍のように師団を持たない時期がある軍には、連隊や守備隊など師団・旅団以外の主な部隊を書き添えました。編制タブの「大本営」の行にある「陸軍中央の人事」からは、参謀本部・陸軍省・教育総監部・航空総監部の歴代の要職者を年月に合わせて見られます。旅団から師団に改編されたものは、旅団と師団の詳細の間を行き来できます。軍司令部の所在は主な移転だけを拾った概略です。独立混成旅団は日本語版Wikipediaに個別記事がほとんどないため、英語版Wikipediaの旅団一覧（Madejの資料に基づく）と一般的な戦史から組み立てており、所在や上級部隊の精度は師団より落ちます。第41・42・63・74・93・94・99・104・106・110・111旅団は所在を確かめられず収録していません。</p>
   <p><b>騎兵・砲兵・戦車ほか</b>（41個）は、師団に属さない旅団・団級の部隊を五角形の印で示します。騎兵集団と騎兵第1〜第4旅団、野戦重砲兵旅団と軍砲兵（第1〜第12砲兵司令部）、戦車団・教導戦車旅団・独立戦車第1〜第9旅団、海上機動第1〜第4旅団・機動第1旅団・船舶司令部です。1945年まで残った部隊は「主要部隊略歴表（旅団の部）」で編成と作戦場所を確かめ、日中戦争期の動員と復員の時期は「支那事変動員部隊調査表」、軍砲兵（第1〜第12砲兵司令部）の編成と隷属の移り変わりは「単一部隊概見表 昭和19年8月以降」、本土での所在は「陸軍部隊（主として内地）調査表」（いずれもアジア歴史資料センター所蔵）で確かめました。所在の細かな移り変わりは日本語版Wikipediaの部隊・連隊記事と各作戦の戦闘序列から組み立てています。砲兵は旅団級の記録が乏しく、解隊時期を推定したものや所在を仮に置いたものは、詳細にその旨を書いています。支那事変動員部隊調査表に載る1941年の砲兵団（第1・第9・第10・第11・第14・第19・第20・第51）と野戦高射砲司令部・攻城砲兵司令部は、その後の所在を追えないため収録していません。</p>
-  <p><b>編制の濃淡</b>は、歩兵・近衛・戦車師団を編成の経緯で10の区分に分け、それを4段にまとめて、印の大きさと濃さ、立体の線の明るさに反映したものです。濃く大きいのが常設・特設・1943年までの新設師団と戦車師団、次が1943〜44年に本土で新設された師団と本土決戦の機動打撃師団、薄いのが中国の治安師団と島嶼守備隊などからの改編、いちばん薄いのが1944〜45年の満洲・朝鮮の現地編成と本土決戦の沿岸配備師団です。区分は黄力民「日本陸軍師団組建与編組分類」の分類によりました。左上の小さな図は、歩兵・戦車師団の数をこの4段に分けて月ごとに積み上げたもので、1944年以降に数が急に増えた分のほとんどが薄い段だとわかります。ただし、これは編成の経緯による目安で、実際の戦力を測ったものではありません。常設師団でもガダルカナル島の後の第2師団のように消耗しきったものがあり、逆に新設でも装備のよい師団がありました。損耗による変化は反映していません。</p>
+  <p><b>編制の濃淡</b>は、歩兵・近衛・戦車師団を編成の経緯で10の区分に分け、それを4段にまとめて、印の大きさと濃さ、立体の線の明るさに反映したものです。濃く大きいのが常設・特設・1943年までの新設師団と戦車師団、次が1943〜44年に本土で新設された師団と本土決戦の機動打撃師団、薄いのが中国の治安師団と島嶼守備隊などからの改編、いちばん薄いのが1944〜45年の満洲・朝鮮の現地編成と本土決戦の沿岸配備師団です。区分は黄力民「日本陸軍師団組建与編組分類」の分類によりました。独立混成旅団は、1943年までに編成されたものを2段目、1944年以降に島嶼・沿岸の守備のために編成されたものを4段目の濃さで描いています。左上の小さな図は、歩兵・戦車師団の数をこの4段に分けて月ごとに積み上げたもので、1944年以降に数が急に増えた分のほとんどが薄い段だとわかります。ただし、これは編成の経緯による目安で、実際の戦力を測ったものではありません。常設師団でもガダルカナル島の後の第2師団のように消耗しきったものがあり、逆に新設でも装備のよい師団がありました。損耗による変化は反映していません。</p>
   <p><b>表示</b>ボタンから、勢力圏・前線、作戦・戦闘の印、主要鉄道、赤い破線、編制の濃淡、左上の師団数の図を個別に出し入れできます。「すっきり」は部隊の印だけを残す設定で、1944〜45年の本土や中国のように印が込み合う時期に使ってください。もう一度押すと元の表示に戻ります。最初は鉄道を消した「標準」で開きます。選んだ設定はこの端末に保存されます。</p>
   <p><b>リンクを共有</b>を押すと、いま見ている年月・選んでいる部隊や作戦・表示の切り替えをそのまま開けるリンクができます（スマホでは共有メニュー、パソコンではコピー）。アドレス欄の「#」以降にも同じ状態が入っているので、ブックマークにも使えます。</p>
-  <p><b>主要鉄道</b>は、満鉄・京漢線・津浦線・粤漢線・泰緬鉄道などの幹線を、駅の間を直線でつないだ概略で描いたものです。開通の年月がはっきりしている路線は開通後だけを表示しています。<b>赤い破線</b>は、輸送船団が撃沈されるなどして輸送中に大損害を受けた海上移動です（竹一船団、ビスマルク海海戦、松輸送、ヒ81船団、富山丸など12件）。師団を選ぶと、所在の推移にその内容が出ます。</p>
+  <p><b>主要鉄道</b>は、満鉄・京漢線・津浦線・粤漢線・泰緬鉄道などの幹線を、駅の間を直線でつないだ概略で描いたものです。開通の年月がはっきりしている路線は開通後だけを表示しています。区間ごとに、その月に日本側の勢力圏（占領地・勢力下・同盟国）の中にあるかを判定し、中にある区間を実線、外の区間を薄い点線にしました。京漢線の鄭州〜信陽や粤漢線の南部が、1944年の大陸打通作戦までつながっていなかったことが見えます。ただし判定は勢力圏の区画（概略）によるもので、占領地の中でも八路軍などに寸断された区間までは表していません。<b>赤い破線</b>は、輸送船団が撃沈されるなどして輸送中に大損害を受けた海上移動です（竹一船団、ビスマルク海海戦、松輸送、ヒ81船団、富山丸など12件）。師団を選ぶと、所在の推移にその内容が出ます。</p>
   <p><b>勢力圏と前線</b>は、日本領（内地・朝鮮・台湾・樺太・南洋群島など）、占領地、満洲国や仏印のような勢力下の地域を、時期ごとの区画として塗り分けたものです。金色の実線は陸上の勢力境界で、満洲とソ連・モンゴルの国境も含みます。破線は1942年夏の最大進出線と、1943年9月に定めた絶対国防圏です。中国の占領地は実際には都市と鉄道を押さえた「点と線」の支配で、面として塗った範囲すべてを確保していたわけではありません。区画の境界は概略です。</p>
   <p>主な出典：Wikipedia日本語版「大日本帝国陸軍師団一覧」と各師団の記事、「第三次兵備」、アジア歴史資料センターのグロッサリーと、同センター所蔵の「主要部隊略歴表（師団の部・旅団の部）昭和20年8月15日現在」（Ref.C13070925700, C12121058800ほか）・「主要部隊長参謀一覧表 昭和20年3月」。不足分は一般的な戦史の知見で補っています。第53航空師団・第20／第30戦闘飛行集団は所在を確かめられなかったため収録していません。</p>
   <button id="aboutClose">閉じる</button>
@@ -344,7 +344,7 @@ const TYPES=[
 const TLABEL={inf:'歩兵師団',guard:'近衛師団',tank:'戦車師団',air:'飛行・航空師団',aa:'高射師団',edu:'教導飛行師団等',det:'支隊・派遣隊',brig:'独立混成旅団',hq:'軍'};
 const ARMK={cav:'騎兵',art:'砲兵',tank:'戦車・機甲',eng:'工兵・船舶ほか'};
 const fmtF=d=>/^\d{4}-\d{2}$/.test(d.f)?d.f.replace(/-0?/,'年')+'月':d.f;
-const QCAT={jo:['常設師団',0],kik:['戦車師団',0],tok:['特設師団（1937〜38年）',0],shin:['三単位の新設・改編師団（1937〜43年）',0],hon:['本土で新設（1943〜44年）',1],kido:['機動打撃師団（本土決戦）',1],tosho:['島嶼守備隊などからの改編（1944〜45年）',2],chian:['治安師団（中国・二旅団制）',2],kon:['満洲・朝鮮の現地編成（1944〜45年）',3],engan:['沿岸配備師団（本土決戦）',3]};
+const QCAT={jo:['常設師団',0],kik:['戦車師団',0],tok:['特設師団（1937〜38年）',0],shin:['三単位の新設・改編師団（1937〜43年）',0],hon:['本土で新設（1943〜44年）',1],kido:['機動打撃師団（本土決戦）',1],tosho:['島嶼守備隊などからの改編（1944〜45年）',2],chian:['治安師団（中国・二旅団制）',2],kon:['満洲・朝鮮の現地編成（1944〜45年）',3],engan:['沿岸配備師団（本土決戦）',3],brig1:['独立混成旅団（1943年までの編成）',1],brig2:['独立混成旅団（1944年以降の編成）',3]};
 const TIER=[{w:1,a:.95,l:'野戦師団',d:'常設・特設・新設（〜1943年）・戦車'},{w:.62,l:'新設・機動打撃',a:.6,d:'本土の新設（1943〜44年）・機動打撃'},{w:.42,a:.36,l:'治安・島嶼改編',d:'治安師団・島嶼守備隊などの改編'},{w:.26,a:.18,l:'現地編成・沿岸配備',d:'満洲・朝鮮の現地編成・沿岸配備'}];
 const qT=d=>d.q?QCAT[d.q][1]:-1;
 const qW=d=>(S.qual&&d.q)?TIER[QCAT[d.q][1]].w:1;
@@ -398,7 +398,7 @@ GROUPS.forEach((g,i)=>{const li=document.createElement('li');li.innerHTML=`<i st
 if(innerWidth<520) document.getElementById('legend').open=false;
 document.getElementById('qList').innerHTML=TIER.map(x=>`<li class="qrow"><i style="opacity:${x.a}"></i>${x.l}</li>`).join('');
 // 歩兵・近衛・戦車師団の数を編制区分の4段に分けて月ごとに数える
-const QCNT=[];{for(let t=0;t<=TMAX;t++){const c=[0,0,0,0];for(const d of divs){if(d.q&&stateAt(d,t))c[QCAT[d.q][1]]++}QCNT.push(c)}}
+const QCNT=[];{for(let t=0;t<=TMAX;t++){const c=[0,0,0,0];for(const d of divs){if(d.q&&d.t!=='brig'&&stateAt(d,t))c[QCAT[d.q][1]]++}QCNT.push(c)}}
 const QMAX=Math.max(...QCNT.map(c=>c[0]+c[1]+c[2]+c[3]));
 const qcv=document.getElementById('qchart'),qleg=document.getElementById('qleg');document.getElementById('qwrap').onclick=e=>{e.currentTarget.classList.toggle('open');drawQChart()};
 function drawQChart(){if(!S.chart)return;const r=qcv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,devicePixelRatio||1);if(qcv.width!==Math.round(r.width*dpr)){qcv.width=Math.round(r.width*dpr);qcv.height=Math.round(r.height*dpr)}
@@ -499,9 +499,18 @@ function drawSphere(c){const t=S.t;const act=activeChunks(t);
     const a=pm.p[2],b=pm.p[3];const [x,y]=proj((a[1]+b[1])/2,(a[0]+b[0])/2);c.font='600 12px '+fs;c.fillStyle='rgba(224,184,102,.95)';c.textAlign='left';c.textBaseline='middle';
     const tx=Math.min(x+8,W-c.measureText(pm.n).width-8);c.fillText(pm.n,tx,y)}
 }
-function drawRail(c){const t=Math.floor(S.t);c.save();c.lineJoin='round';c.lineCap='butt';const live=RAIL.filter(r=>r.s<=t&&t<r.e);
-  for(const r of live){c.beginPath();r.p.forEach(([la,lo],i)=>{const [x,y]=proj(la,lo);i?c.lineTo(x,y):c.moveTo(x,y)});
-    c.setLineDash([]);c.lineWidth=V.s>=9?3.2:2.4;c.strokeStyle='rgba(20,28,36,.7)';c.stroke();c.lineWidth=V.s>=9?1.4:1.1;c.strokeStyle='rgba(235,230,218,.5)';c.setLineDash(V.s>=9?[7,4]:[]);c.stroke()}
+// 鉄道の区間ごとに、その月に日本側の勢力圏（占領地・勢力下・同盟国を含む）の中にあるかを判定する
+const RPIECE=RAIL.map(r=>{const out=[];for(let i=0;i+1<r.p.length;i++){const a=r.p[i],b=r.p[i+1];const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/0.25));
+  for(let k=0;k<n;k++){const f0=k/n,f1=(k+1)/n,fm=(k+.5)/n;out.push([a[0]+(b[0]-a[0])*f0,a[1]+(b[1]-a[1])*f0,a[0]+(b[0]-a[0])*f1,a[1]+(b[1]-a[1])*f1,a[0]+(b[0]-a[0])*fm,a[1]+(b[1]-a[1])*fm])}}return out});
+function inPoly(lo,la,P){let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const xi=P[i][0],yi=P[i][1],xj=P[j][0],yj=P[j][1];if(((yi>la)!==(yj>la))&&(lo<(xj-xi)*(la-yi)/(yj-yi)+xi))ins=!ins}return ins}
+const RCTL={};
+function railCtl(t){t=Math.floor(t);if(RCTL[t])return RCTL[t];const act=activeChunks(t);
+  return RCTL[t]=RPIECE.map(ps=>ps.map(q=>act.some(ch=>inPoly(q[5],q[4],ch.p))))}
+function drawRail(c){const t=Math.floor(S.t);c.save();c.lineJoin='round';c.lineCap='butt';const ctl=railCtl(t);const live=RAIL.filter(r=>r.s<=t&&t<r.e);
+  const run=(ri,want,draw)=>{const ps=RPIECE[ri],st=ctl[ri];c.beginPath();let on=false;for(let k=0;k<ps.length;k++){if(st[k]!==want){on=false;continue}const q=ps[k];const [x0,y0]=proj(q[0],q[1]),[x1,y1]=proj(q[2],q[3]);if(!on){c.moveTo(x0,y0);on=true}c.lineTo(x1,y1)}draw()};
+  for(const r of live){const ri=RAIL.indexOf(r);
+    run(ri,true,()=>{c.setLineDash([]);c.lineWidth=V.s>=9?3.4:2.6;c.strokeStyle='rgba(20,28,36,.75)';c.stroke();c.lineWidth=V.s>=9?1.6:1.3;c.strokeStyle='rgba(235,230,218,.62)';c.setLineDash(V.s>=9?[7,4]:[]);c.stroke()});
+    run(ri,false,()=>{c.setLineDash([1.5,3.5]);c.lineWidth=1.2;c.strokeStyle='rgba(235,230,218,.32)';c.stroke()})}
   c.setLineDash([]);
   if(V.s>=13){const sans=getComputedStyle(document.body).getPropertyValue('--sans');c.font='10.5px '+sans;c.textAlign='center';c.textBaseline='middle';const placed=[];
     for(const r of live){const k=Math.floor((r.p.length-1)/2);const a=r.p[k],b=r.p[Math.min(k+1,r.p.length-1)];const [x0,y0]=proj(a[0],a[1]),[x1,y1]=proj(b[0],b[1]);const x=(x0+x1)/2,y=(y0+y1)/2;if(x<0||y<0||x>W||y>H)continue;
@@ -766,8 +775,10 @@ function initCube(){
   // rails: faint on the floor, brighter on the moving time plane
   const railFloor=(()=>{const pos=[];for(const r of RAIL)for(let i=0;i+1<r.p.length;i++){const a=r.p[i],b=r.p[i+1];pos.push(X(a[1]),.04,Z(a[0]),X(b[1]),.04,Z(b[0]))}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xebe6da,transparent:true,opacity:.3}))})();scene.add(railFloor);
-  const railPlane=new THREE.Group();const railParts=RAIL.map(r=>{const pos=[];for(let i=0;i+1<r.p.length;i++){const a=r.p[i],b=r.p[i+1];pos.push(X(a[1]),.08,Z(a[0]),X(b[1]),.08,Z(b[0]))}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xebe6da,transparent:true,opacity:.55}));railPlane.add(m);return [r,m]});scene.add(railPlane);
+  const railPlane=new THREE.Group();scene.add(railPlane);const railMatOn=new THREE.LineBasicMaterial({color:0xebe6da,transparent:true,opacity:.7}),railMatOff=new THREE.LineBasicMaterial({color:0xebe6da,transparent:true,opacity:.16});let railT=-1;
+  function updateRailPlane(t){t=Math.floor(t);if(t===railT)return;railT=t;railPlane.children.slice().forEach(m=>{railPlane.remove(m);m.geometry.dispose()});const ctl=railCtl(t);const on=[],off=[];
+    RAIL.forEach((r,ri)=>{if(!(r.s<=t&&t<r.e))return;RPIECE[ri].forEach((q,k)=>{(ctl[ri][k]?on:off).push(X(q[1]),.08,Z(q[0]),X(q[3]),.08,Z(q[2]))})});
+    for(const [arr,mat] of [[on,railMatOn],[off,railMatOff]]){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));railPlane.add(new THREE.LineSegments(g,mat))}}
   function buildTracks(){
     const P0={pos:[],col:[]},P1={pos:[],col:[]},P2={pos:[],col:[]},P3={pos:[],col:[]};const col3=GCOL.map(h=>new THREE.Color(h));const BG=new THREE.Color('#1b2530');const dimC={};const colL=GCOL.map(h=>new THREE.Color(h).lerp(new THREE.Color('#fffaf0'),.45));
     const tyOK=d=>{for(const ty of TYPES)if(ty.types.includes(d.t))return S.types.has(ty.k);return true};
@@ -839,7 +850,7 @@ function initCube(){
     const hits=ray.intersectObject(points);if(hits.length){const di=pointIdx[hits[0].index];if(di!=null){select(di,true);return}}
     const hw=ray.intersectObject(pointsW);if(hw.length){const di=wIdx[hw[0].index];if(di!=null)select(di,true)}}
   function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!O.fitted){O.r=w<600?390:300;O.fitted=1}placeCam()}
-  function update(){const t=S.t;const h=Y(t);plane.position.y=h;planeLand.position.y=h;railPlane.position.y=h;const tf=Math.floor(t);for(const [r,m] of railParts)m.visible=r.s<=tf&&tf<r.e;updateFront(t);let n=0,m=0,nw=0;pointIdx=[];hIdx=[];wIdx=[];
+  function update(){const t=S.t;const h=Y(t);plane.position.y=h;planeLand.position.y=h;railPlane.position.y=h;updateRailPlane(t);updateFront(t);let n=0,m=0,nw=0;pointIdx=[];hIdx=[];wIdx=[];
     for(const d of divs){if(!visibleType(d))continue;const st=stateAt(d,t);if(!st)continue;
       if(d.t==='hq'){hpos[m*3]=X(st.lon);hpos[m*3+1]=h+.2;hpos[m*3+2]=Z(st.lat);const c=new THREE.Color(GCOL[st.g]).lerp(new THREE.Color('#fffaf0'),.25);hcol[m*3]=c.r;hcol[m*3+1]=c.g;hcol[m*3+2]=c.b;hIdx[m]=d.i;m++;continue}
       const w=qW(d);if(w<.6){wpos[nw*3]=X(st.lon);wpos[nw*3+1]=h+.15;wpos[nw*3+2]=Z(st.lat);const c=new THREE.Color(GCOL[st.g]).lerp(BGc,(1-w)*.55);wcol[nw*3]=c.r;wcol[nw*3+1]=c.g;wcol[nw*3+2]=c.b;wIdx[nw]=d.i;nw++;continue}
