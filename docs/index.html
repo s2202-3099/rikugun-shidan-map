@@ -445,7 +445,7 @@ function updateStamp(){drawQChart();const t=Math.round(S.t);const [y,m]=ym(t);st
 const slider=document.getElementById('slider'),play=document.getElementById('play'),speedB=document.getElementById('speed');
 slider.oninput=()=>{S.t=+slider.value;stop();render()};
 play.onclick=()=>{S.playing?stop():start()};
-const SPEEDS=[0.5,0.75,1,2,4];speedB.onclick=()=>{S.speed=SPEEDS[(SPEEDS.indexOf(S.speed)+1)%SPEEDS.length];speedB.textContent='×'+S.speed};
+const SPEEDS=[0.25,0.5,0.75,1,2,4];speedB.onclick=()=>{S.speed=SPEEDS[(SPEEDS.indexOf(S.speed)+1)%SPEEDS.length];speedB.textContent='×'+S.speed};
 let lastTs=0;
 function start(){if(S.t>=TMAX)S.t=0;S.playing=true;play.textContent='❚❚';play.setAttribute('aria-label','一時停止');lastTs=performance.now();requestAnimationFrame(tick)}
 function stop(){S.playing=false;play.textContent='▶';play.setAttribute('aria-label','再生')}
