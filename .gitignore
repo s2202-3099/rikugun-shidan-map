@@ -1,0 +1,6 @@
+__pycache__/
+*.pkl
+node_modules/
+raw/
+shots/
+*.bak*

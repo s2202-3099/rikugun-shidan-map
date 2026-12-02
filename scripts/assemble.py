@@ -1,0 +1,17 @@
+import json, shutil
+t = open('/home/claude/work/template.html', encoding='utf-8').read()
+data = open('/home/claude/data/data.json', encoding='utf-8').read()
+land = open('/home/claude/work/land.txt').read()
+D = json.loads(data)
+n = sum(1 for d in D['divs'] if d['t'] not in ('det','hq','brig','arm'))
+nh = sum(1 for d in D['divs'] if d['t']=='hq'); nb = sum(1 for d in D['divs'] if d['t']=='brig'); na = sum(1 for d in D['divs'] if d['t']=='arm')
+t = t.replace('const DATA=__DATA__;', 'const DATA=window.DATA;').replace('const LAND="__LAND__";', '').replace('__NE__', str(len(D['events']))).replace('__NH__', str(nh)).replace('__NB__', str(nb)).replace('__NA__', str(na)).replace('__N__', str(n))
+t = t.replace('<script>__THREE__</script>',
+              '<script src="three.min.js"></script><script src="land.js"></script><script src="land10.js" defer></script><script src="front.js"></script><script src="data.js"></script>')
+assert '__' not in t.replace('__proto__', '')
+open('/home/claude/work/site/index.html', 'w', encoding='utf-8').write(t)
+open('/home/claude/work/site/land.js', 'w').write('window.LAND="' + land + '";')
+open('/home/claude/work/site/data.js', 'w', encoding='utf-8').write('window.DATA=' + data + ';')
+open('/home/claude/work/site/front.js', 'w', encoding='utf-8').write('window.FRONT=' + open('/home/claude/front/front.json', encoding='utf-8').read() + ';')
+open('/home/claude/work/site/land10.js','w').write('window.LAND10="'+open('/home/claude/work/land10.txt').read()+'";');shutil.copy('/home/claude/work/node_modules/three/build/three.min.js', '/home/claude/work/site/three.min.js')
+print(len(t))
