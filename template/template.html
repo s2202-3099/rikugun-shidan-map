@@ -118,6 +118,15 @@ canvas{display:block;touch-action:none}
 #toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);z-index:30;background:#202b36;border:1px solid var(--brass);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+#divList li.regnote{padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.7;border-bottom:1px solid var(--line)}
+#divList li.regh{background:var(--sea-2);padding:6px 14px;font-family:var(--mincho);font-weight:600;font-size:14px;display:flex;justify-content:space-between}
+#divList li.regh span{font-family:var(--sans);font-weight:400;font-size:12px;color:var(--ink-2)}
+#divList li.regrow{padding:9px 14px}
+#divList li.regrow .nm{font-size:15px}
+#divList li.regrow .sub{margin-top:2px}
+#divList li.regrow .rn{color:var(--ink-3)}
+#divList button.alink:hover{background:none}
+#divList button.alink,.alink{display:inline;width:auto;grid-template-columns:none;text-align:inherit;background:none;border:0;padding:0;color:var(--brass);text-decoration:underline;text-decoration-color:rgba(201,164,92,.45);text-underline-offset:3px;font:inherit;cursor:pointer}
 /* org */
 #orgView{overflow:auto;-webkit-overflow-scrolling:touch}
 #orgTree{padding:8px 10px 28px}
@@ -251,7 +260,7 @@ ol.track li.loss b{font-weight:600}
     </section>
     <section class="view" id="listView">
       <div class="listbar">
-        <div class="seg" role="group" aria-label="一覧の種類"><button data-m="units" aria-pressed="true">部隊</button><button data-m="ops" aria-pressed="false">作戦・戦闘</button></div>
+        <div class="seg" role="group" aria-label="一覧の種類"><button data-m="units" aria-pressed="true">部隊</button><button data-m="ops" aria-pressed="false">作戦・戦闘</button><button data-m="regs" aria-pressed="false">連隊・支援部隊</button></div>
         <input type="search" id="q" placeholder="師団名・通称号・地名で検索（例：玉、レイテ、満洲）" aria-label="検索">
         <div class="row">
           <label><input type="checkbox" id="onlyNow"> 表示中の年月に存在する部隊のみ</label>
@@ -304,6 +313,7 @@ ol.track li.loss b{font-weight:600}
   <p><b>表示</b>ボタンから、勢力圏・前線、作戦・戦闘の印、主要鉄道、赤い破線、編制の濃淡、左上の師団数の図を個別に出し入れできます。「すっきり」は部隊の印だけを残す設定で、1944〜45年の本土や中国のように印が込み合う時期に使ってください。もう一度押すと元の表示に戻ります。最初は鉄道を消した「標準」で開きます。選んだ設定はこの端末に保存されます。</p>
   <p><b>リンクを共有</b>を押すと、いま見ている年月・選んでいる部隊や作戦・表示の切り替えをそのまま開けるリンクができます（スマホでは共有メニュー、パソコンではコピー）。アドレス欄の「#」以降にも同じ状態が入っているので、ブックマークにも使えます。</p>
   <p><b>主要鉄道</b>は、満鉄・京漢線・津浦線・粤漢線・泰緬鉄道などの幹線を、駅の間を直線でつないだ概略で描いたものです。開通の年月がはっきりしている路線は開通後だけを表示しています。区間ごとに、その月に日本側の勢力圏（占領地・勢力下・同盟国）の中にあるかを判定し、中にある区間を実線、外の区間を薄い点線にしました。京漢線の鄭州〜信陽や粤漢線の南部が、1944年の大陸打通作戦までつながっていなかったことが見えます。ただし判定は勢力圏の区画（概略）によるもので、占領地の中でも八路軍などに寸断された区間までは表していません。<b>赤い破線</b>は、輸送船団が撃沈されるなどして輸送中に大損害を受けた海上移動です（竹一船団、ビスマルク海海戦、松輸送、ヒ81船団、富山丸など12件）。師団を選ぶと、所在の推移にその内容が出ます。</p>
+  <p><b>一覧</b>の「連隊・支援部隊」には、所在地の記録がないため地図に出していない戦車・砲兵の連隊、鉄道・船舶の司令部と連隊、兵站病院・野戦予備病院を、上級部隊の移り変わりと復員の記録とともに載せています（__NR__件）。</p>
   <p><b>勢力圏と前線</b>は、日本領（内地・朝鮮・台湾・樺太・南洋群島など）、占領地、満洲国や仏印のような勢力下の地域を、時期ごとの区画として塗り分けたものです。金色の実線は陸上の勢力境界で、満洲とソ連・モンゴルの国境も含みます。破線は1942年夏の最大進出線と、1943年9月に定めた絶対国防圏です。中国の占領地は実際には都市と鉄道を押さえた「点と線」の支配で、面として塗った範囲すべてを確保していたわけではありません。区画の境界は概略です。</p>
   <p>主な出典：Wikipedia日本語版「大日本帝国陸軍師団一覧」と各師団の記事、「第三次兵備」、アジア歴史資料センターのグロッサリーと、同センター所蔵の「主要部隊略歴表（師団の部・旅団の部）昭和20年8月15日現在」（Ref.C13070925700, C12121058800ほか）・「主要部隊長参謀一覧表 昭和20年3月」。不足分は一般的な戦史の知見で補っています。第53航空師団・第20／第30戦闘飛行集団は所在を確かめられなかったため収録していません。</p>
   <button id="aboutClose">閉じる</button>
@@ -686,11 +696,24 @@ const listEl=document.getElementById('divList'),q=document.getElementById('q'),o
 let listSig='';
 const KSH={事変:'変',事件:'件',作戦:'作',会戦:'会',戦闘:'戦',進駐:'進',治安戦:'治',空襲:'空'};
 let listMode='units';
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{listMode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  q.placeholder=listMode==='ops'?'作戦名・地名・部隊名で検索（例：レイテ、第11軍、湘桂）':'師団名・通称号・地名で検索（例：玉、レイテ、満洲）';
+document.querySelectorAll('#listView .seg button').forEach(b=>b.onclick=()=>{listMode=b.dataset.m;document.querySelectorAll('#listView .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  q.placeholder=listMode==='ops'?'作戦名・地名・部隊名で検索（例：レイテ、第11軍、湘桂）':listMode==='regs'?'部隊名・上級部隊で検索（例：鉄道、兵站病院、第6方面軍）':'師団名・通称号・地名で検索（例：玉、レイテ、満洲）';
+  document.querySelectorAll('#listView .listbar .row label').forEach(l=>l.style.display=listMode==='regs'?'none':'');
   onlyNow.parentElement.lastChild.textContent=listMode==='ops'?' 表示中の年月に進行中の作戦のみ':' 表示中の年月に存在する部隊のみ';
   const o=sortSel.options;if(listMode==='ops'){o[0].text='年代順';o[1].text='参加部隊の多い順';o[2].text='地域順'}else{o[0].text='番号順';o[1].text='編成順';o[2].text='現在地域順'}
   renderList(true)});
+// 地図に出さない連隊・支援部隊（所在地の記録がなく、上級部隊の移り変わりだけが分かるもの）
+const REGS=DATA.regs||[];const RKIND=['戦車','独立野砲兵','独立山砲兵','野戦重砲兵','鉄道','船舶','兵站病院','野戦予備病院'];
+const HQNAMES=Object.keys(HQBY).sort((a,b)=>b.length-a.length);const HQRE=new RegExp('('+HQNAMES.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function linkArmies(t){return esc(t).replace(HQRE,m=>`<button class="alink" data-i="${HQBY[m].i}">${m}</button>`)}
+function renderRegs(){const qq=q.value.trim();let arr=REGS;if(qq)arr=arr.filter(r=>qq.split(/\s+/).every(w=>r.join(' ').includes(w)));
+  countEl.textContent=arr.length+' 件';
+  let h=`<li class="regnote">所在地の記録がないため地図には出していない部隊です。アジア歴史資料センター所蔵の「単一部隊概見表 昭和19年8月以降」の手書きの表から、上級部隊の移り変わりと復員を読み取りました。判読に自信の持てない行は入れていません。上級部隊の名前を押すと、その軍・方面軍の詳細が開きます。</li>`;
+  const kinds=[...RKIND,...new Set(arr.map(r=>r[0]).filter(k=>!RKIND.includes(k)))];
+  for(const k of kinds){const rs=arr.filter(r=>r[0]===k);if(!rs.length)continue;h+=`<li class="regh">${k}<span>${rs.length}</span></li>`;
+    h+=rs.map(r=>`<li class="regrow"><div class="nm">${esc(r[1])}</div><div class="sub">${linkArmies(r[2])}</div>${r[3]?`<div class="sub rn">${esc(r[3])}</div>`:''}</li>`).join('')}
+  listEl.innerHTML=h+(arr.length?'':'<li style="padding:20px 14px;color:var(--ink-2)">条件に合う部隊がありません。</li>')}
 function renderOps(){const t=Math.round(S.t);const qq=q.value.trim();let arr=EVS.map((e,i)=>({e,i}));
   if(qq)arr=arr.filter(({e})=>{const hay=e.n+e.x+e.p+PL[e.p][2]+e.k+e.d.map(id=>byId[id].n).join('');return qq.split(/\s+/).every(w=>hay.includes(w))});
   if(onlyNow.checked)arr=arr.filter(({e})=>e.s<=t&&t<=e.e);
@@ -702,6 +725,7 @@ function renderOps(){const t=Math.round(S.t);const qq=q.value.trim();let arr=EVS
 function renderList(force){
   if(S.view!=='list')return;const t=Math.round(S.t);const sig=[listMode,t,q.value,onlyNow.checked,sortSel.value,[...S.types].join()].join('|');if(!force&&sig===listSig)return;listSig=sig;
   if(listMode==='ops'){renderOps();return}
+  if(listMode==='regs'){renderRegs();return}
   const qq=q.value.trim();let arr=divs.filter(d=>visibleType(d));
   if(qq){arr=arr.filter(d=>{const hay=d.n+d.c+d.b+d.fl+d.a+d.s+d.cm.map(r=>r[0]).join('')+(d.st||[]).map(r=>r[1]).join('')+d.ob.map(o=>o[1]).join('')+d.tr.map(s=>s[1]+PL[s[1]][2]).join('')+tlabel(d)+(d.an||'');return qq.split(/\s+/).every(w=>hay.includes(w))})}
   if(onlyNow.checked)arr=arr.filter(d=>stateAt(d,t));

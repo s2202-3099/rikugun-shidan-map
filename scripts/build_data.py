@@ -233,6 +233,13 @@ for l in open(ROOT+'/data/sealoss.txt',encoding='utf-8'):
     d=byid_[i_];k=[j for j,s_ in enumerate(d['tr']) if s_[0]==t_]
     assert k,('sealoss no track row',i_,ym_)
     d.setdefault('sl',[]).append([k[0],kd,nm_,tx])
+# ---- 地図に出さない連隊・支援部隊（所在地の記録がないもの）
+REG_=[]
+for l in open(ROOT+'/data/units_reg.txt',encoding='utf-8'):
+    l=l.rstrip('\n')
+    if not l.strip() or l.startswith('#'):continue
+    k_,n_,ob_,nt_=(l.split('|')+[''])[:4]
+    REG_.append([k_,n_,ob_,nt_])
 # ---- 主要鉄道
 RAIL=[]
 for l in open(ROOT+'/data/rail.txt',encoding='utf-8'):
@@ -243,6 +250,6 @@ for l in open(ROOT+'/data/rail.txt',encoding='utf-8'):
     te=999 if not b0 else (int(b0[:4])-1931)*12+int(b0[5:])-9
     RAIL.append(dict(n=nm_,s=max(0,ts),e=te,p=[[float(v) for v in q.split(',')] for q in pts.split(';')]))
 places={n:[P[n][0],P[n][1],REG[n]] for n in sorted(used)}
-json.dump({'ihq':json.load(open(ROOT+'/data/ihq.json',encoding='utf-8')),'events':EV,'arm':ob['arm'],'divs':divs,'places':places,'regions':list(R.keys()),'rail':RAIL},open(ROOT+'/data/data.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump({'ihq':json.load(open(ROOT+'/data/ihq.json',encoding='utf-8')),'events':EV,'arm':ob['arm'],'divs':divs,'places':places,'regions':list(R.keys()),'rail':RAIL,'regs':REG_},open(ROOT+'/data/data.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(divs),'divs',len(places),'places')
 from collections import Counter; print(Counter(d['t'] for d in divs))
