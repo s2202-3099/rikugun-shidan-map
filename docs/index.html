@@ -603,15 +603,15 @@ let tipTimer=0;function tapAt(x,y){const eh=evHits.find(h=>Math.hypot(h.x-x,h.y-
 const sheet=document.getElementById('sheet'),sSeal=document.getElementById('sSeal'),sName=document.getElementById('sName'),sSub=document.getElementById('sSub'),sBody=document.getElementById('sBody');
 document.getElementById('close').onclick=()=>{S.ihq=false;sheet.classList.remove('open');document.body.classList.remove('sheet-open');render()};
 function sealHTML(el,code){const c=(code||'').replace(/（.*$/,'');el.textContent=c&&c!=='―'?c:'―';el.className='seal'+(c.length>1?' s2':'')+(!c||c==='―'?' none':'')}
-function showCluster(cl){const st=stateAt(cl.items[0],S.t);sealHTML(sSeal,cl.items.length+'');sSeal.className='seal';sName.textContent=st.p+' 周辺';
+function showCluster(cl){S.pane='cluster';const st=stateAt(cl.items[0],S.t);sealHTML(sSeal,cl.items.length+'');sSeal.className='seal';sName.textContent=st.p+' 周辺';
   sSub.textContent=`${fmt(Math.round(S.t))}・${cl.items.length}個`;
   sBody.innerHTML='<div id="cluster"><ul>'+cl.items.sort((a,b)=>a.i-b.i).map(d=>{const s=stateAt(d,S.t);return `<li><button data-i="${d.i}"><span class="dot" style="background:${GCOL[s.g]}"></span><span class="nm" style="font-size:15px">${d.n}</span><span class="sub" style="margin-left:auto">${s.p}・${d.c}</span></button></li>`}).join('')+'</ul></div>';
   sBody.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>select(+b.dataset.i));sheet.classList.add('open');document.body.classList.add('sheet-open');sBody.scrollTop=0}
-function showEvent(ev){S.ihq=false;sealHTML(sSeal,KSH[ev.k]||'✸');sSeal.className='seal';sName.textContent=ev.n;sSub.textContent=`${ev.k||'作戦'}・${fmt(ev.s)}${ev.e>ev.s?'〜'+fmt(ev.e):''}・${ev.p}`;
+function showEvent(ev){S.ihq=false;S.pane='ev';sealHTML(sSeal,KSH[ev.k]||'✸');sSeal.className='seal';sName.textContent=ev.n;sSub.textContent=`${ev.k||'作戦'}・${fmt(ev.s)}${ev.e>ev.s?'〜'+fmt(ev.e):''}・${ev.p}`;
   sBody.innerHTML=`<p class="summary">${ev.x}</p><h3>参加した部隊（${ev.d.length}）</h3><div id="cluster"><ul>`+ev.d.map(id=>{const d=byId[id];const st=stateAt(d,ev.s)||stateAt(d,ev.e);return `<li><button data-i="${d.i}"><span class="dot" style="background:${st?GCOL[st.g]:'#555'}"></span><span class="nm" style="font-size:15px">${d.n}</span><span class="sub" style="margin-left:auto">${d.c&&d.c!=='―'?d.c:''}</span></button></li>`}).join('')+'</ul></div>';
   sBody.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>select(+b.dataset.i,true));if(S.t<ev.s||S.t>ev.e){S.t=ev.s;slider.value=ev.s}sheet.classList.add('open');document.body.classList.add('sheet-open');sBody.scrollTop=0;render()}
 const IHQ_ORG=[['参謀本部','作戦・用兵を担う統帥の機関。大本営陸軍部の中核',['参謀総長','参謀次長','第1部長（作戦）','作戦課長']],['陸軍省','予算・編制・人事など軍政を担う',['陸軍大臣','陸軍次官','軍務局長','人事局長','兵務局長']],['教育総監部','教育と兵科の監督',['教育総監']],['陸軍航空総監部','航空の教育（1938年12月〜1945年4月）',['陸軍航空総監']]];
-function showIHQ(){S.sel=null;S.ihq=true;const t=Math.round(S.t);sealHTML(sSeal,'営');sSeal.className='seal';sName.textContent='大本営・陸軍中央';
+function showIHQ(){S.sel=null;S.ihq=true;S.pane='ihq';const t=Math.round(S.t);sealHTML(sSeal,'営');sSeal.className='seal';sName.textContent='大本営・陸軍中央';
   sSub.textContent=`${fmt(t)}・参謀本部と陸軍省の主な人事`;
   const per=r=>`<span class="ym">${r[4]<0?'1931年9月以前':fmt(r[4])}〜${r[5]>=168?'終戦':fmt(r[5])}</span>`;
   const cur=p=>IHQ.filter(r=>r[1]===p&&r[4]<=t&&t<r[5]).map(r=>r[2]).join('、')||'<span class="gone">―</span>';
@@ -622,7 +622,7 @@ function showIHQ(){S.sel=null;S.ihq=true;const t=Math.round(S.t);sealHTML(sSeal,
       h+=`<h4 class="ih">${p}</h4><ol class="cmd">${rows.map(r=>`<li class="${r[4]<=t&&t<r[5]?'now':''}">${per(r)}<span>${r[2]}${r[3]?' '+r[3]:''}</span></li>`).join('')}</ol>`}}
   h+=`<p class="mini">参謀総長・陸軍大臣・陸軍次官・軍務局長・人事局長・兵務局長・教育総監・陸軍航空総監は日本語版Wikipediaの各一覧から抽出しました。参謀次長・第1部長・作戦課長はまとまった一覧がないため、各人物の記事と一般的な戦史から組み立てており、交代の月に前後のずれがありえます（作戦課長は1936年の改組で戦争指導課と分かれた時期を簡略化しています）。</p>`;
   sBody.innerHTML=h;sheet.classList.add('open');document.body.classList.add('sheet-open');sBody.scrollTop=0;render()}
-function select(i,keepTime){S.sel=i;S.ihq=false;const d=divs[i];
+function select(i,keepTime){S.sel=i;S.ihq=false;S.pane='unit';const d=divs[i];
   if(!keepTime){const st=startT(d);if(S.t<st)S.t=st;if(d.e!=null&&S.t>=d.e)S.t=d.e-1;slider.value=Math.round(S.t)}
   sealHTML(sSeal,d.c);sName.textContent=d.n;sSub.textContent=tlabel(d)+(d.c&&d.c!=='―'?`・通称号「${d.c}」`:'');
   renderSheet();sheet.classList.add('open');document.body.classList.add('sheet-open');sBody.scrollTop=0;render();}
@@ -647,7 +647,7 @@ function sheetExtra(d,t){let h='';
     if(rest.length){const nowN=rest.flatMap(g=>g.rows.filter(r=>r[2]<=t&&t<r[3]).map(r=>r[0]));
       h+=`<details class="staff"${S.openStaff?' open':''}><summary>${rest.map(g=>lab(g.r)).join('・')}（${rest.reduce((a,g)=>a+g.rows.length,0)}名）${nowN.length?`<span class="mini">　${fmt(t)}：${nowN.slice(0,3).join('、')}${nowN.length>3?' ほか':''}</span>`:''}</summary>`+rest.map(g=>`<h4>${lab(g.r)}</h4><ol class="cmd">${g.rows.map(li).join('')}</ol>`).join('')+`</details>`}}
   return h}
-function renderSheet(){if(S.sel==null)return;const d=divs[S.sel];const t=Math.round(S.t);const st=stateAt(d,t);
+function renderSheet(){if(S.sel==null||S.pane!=='unit')return;const d=divs[S.sel];const t=Math.round(S.t);const st=stateAt(d,t);
   const [fy,fm]=/^\d{4}-\d{2}$/.test(d.f)?d.f.split('-').map(Number):[1931,9];const fdate=/^\d{4}-\d{2}$/.test(d.f);
   const status=d.ek==='annihilated'?`${fmt(d.e-1)}ごろ 全滅・組織的戦闘終了`:d.to?`${fmt(d.e)} ${byId[d.to].n}へ改編`:d.ek==='disbanded'?`${fmt(d.e)} ${d.t==='hq'||d.t==='brig'||d.t==='arm'?'廃止・改編':'復員・廃止'}`:'終戦時に存続';
   let rows=d.tr.map((s,k)=>{const g=placeG(s[1]);const now=st&&st.i===k;return `<li class="${now?'now':''}" style="--c:${GCOL[g]}"><button data-t="${s[0]}"><span class="ym">${s[0]===0&&fy<1931?'1931年9月時点':fmt(s[0])}</span><span>${s[1]}</span><span class="rg">${PL[s[1]][2]}</span></button></li>`+(d.sl||[]).filter(z=>z[0]===k).map(z=>`<li class="loss">⚓ <b>${z[2]}</b>${z[1]==='k'?'（兵員の大量海没）':'（装備・物資の大損害）'}：${z[3]}</li>`).join('')}).join('');
