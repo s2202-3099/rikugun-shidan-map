@@ -1,6 +1,8 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import re,glob,json,sys
 P={}
-for l in open('/home/claude/data/places.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/places.txt',encoding='utf-8'):
     n,a,b=l.strip().split(','); P[n]=(float(a),float(b))
 R={ # region overrides
  '内地':'東京 大阪 名古屋 京都 仙台 広島 熊本 金沢 姫路 善通寺 小倉 久留米 弘前 旭川 宇都宮 札幌 帯広 苫小牧 稚内 盛岡 三本木 野辺地 福島 吉岡 大河原 水戸 鉾田 小川 鹿島 結城 吹上 高崎 熊谷 国立 立川 調布 習志野 下志津 松戸 成東 茂原 八日市場 銚子 丸山 片瀬 伊勢原 小田原 御殿場 伊豆大島 長野 各務原 豊橋 気賀 浜松 明野 宇治山田 津幡 潮岬 龍野 岡山 防府 小月 高知 野市 宿毛 福岡 福間 芦屋 太宰府 伊万里 宇土 人吉 大口 川内 加治木 小林 志布志 妻 都農 本庄 川南 父島 硫黄島',
@@ -51,7 +53,7 @@ def wiki(i):
     if i[0]=='F': return f'第{i[1:]}飛行師団 (日本軍)'
     return f'第{i.rstrip("b")}師団 (日本軍)'
 TYPE_ORDER={'guard':0,'inf':1,'tank':2,'aa':3,'air':4,'edu':5,'det':6}
-for f in sorted(glob.glob('/home/claude/data/div*.txt')):
+for f in sorted(glob.glob(ROOT+'/data/div*.txt')):
     for line in open(f,encoding='utf-8'):
         line=line.rstrip('\n')
         if not line.strip(): continue
@@ -76,7 +78,7 @@ for f in sorted(glob.glob('/home/claude/data/div*.txt')):
         divs.append(dict(par=par,w=w,id=id_,n=name,t=typ,c=code,b=base,f=form,a=army,fl=final,s=summ,tr=track,e=end,ek=endkind))
 places={n:[P[n][0],P[n][1],REG[n]] for n in sorted(used)}
 import os
-cmd=json.load(open('/home/claude/data/cmd.json'))
+cmd=json.load(open(ROOT+'/data/cmd.json'))
 def tl(txt):
     out=[]
     for tok in txt.split(';'):
@@ -86,21 +88,19 @@ def tl(txt):
         y,m=map(int,a.split('-'));out.append([max(0,(y-1931)*12+m-9),b.strip()])
     return out
 ob={'oob':{},'arm':{}}
-for l in open('/home/claude/data/oob.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/oob.txt',encoding='utf-8'):
     l=l.strip()
     if not l or l.startswith('#'):continue
     k,v=l.split(':',1);ob['oob'][k]=tl(v)
-for l in open('/home/claude/data/armies.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/armies.txt',encoding='utf-8'):
     l=l.strip()
     if not l or l.startswith('#'):continue
     k,v=l.split(':',1);ob['arm'][k]=[x for x in tl(v) if x[1]] if v.strip() else []
-json.dump(ob,open('/home/claude/data/oob.json','w'),ensure_ascii=False)
+json.dump(ob,open(ROOT+'/data/oob.json','w'),ensure_ascii=False)
 for d in divs:
     d['cm']=cmd.get(d['id'],[]); d['ob']=ob['oob'].get(d['id'],[])
     if d['t']=='det' and not d['ob']: d['ob']=[[d['tr'][0][0],d['a']]]
-AOK=set(json.load(open('/home/claude/raw/army_pages.json')).keys())
-AP=json.load(open('/home/claude/raw/army_pages.json'))
-AOK={k for k,v in AP.items() if v and len(v)>200}
+AOK=set(json.load(open(ROOT+'/data/army_wiki.json',encoding='utf-8')))  # 日本語版Wikipediaに本文のある軍の記事
 def trk(tr,id_):
     track=[];end=None;endkind=None
     for tok in tr.split(';'):
@@ -117,7 +117,7 @@ def trk(tr,id_):
     for a,b in zip(track,track[1:]): assert a[0]<b[0],(id_,a,b)
     return track,end,endkind
 divids={d['id'] for d in divs}
-for l in open('/home/claude/data/units_hq.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/units_hq.txt',encoding='utf-8'):
     l=l.rstrip('\n')
     if not l.strip() or l.startswith('#'):continue
     id_,name,k,code,an,form,army,final,summ,tr=l.split('|')
@@ -125,7 +125,7 @@ for l in open('/home/claude/data/units_hq.txt',encoding='utf-8'):
     track,end,ek=trk(tr,id_)
     w=next((c for c in (name+' (日本軍)',name) if c in AOK),'大日本帝国陸軍の軍の一覧')
     divs.append(dict(par=None,w=w,id=id_,n=name,t='hq',k=k,an=an,c=code,b=track[0][1],f=form,a=army,fl=final,s=summ,tr=track,e=end,ek=ek,cm=[],ob=ob['arm'][an] or [[0,'大本営']]))
-for l in open('/home/claude/data/units_brig.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/units_brig.txt',encoding='utf-8'):
     l=l.rstrip('\n')
     if not l.strip() or l.startswith('#'):continue
     p=l.split('|');assert len(p)==12,(len(p),l)
@@ -139,7 +139,7 @@ for l in open('/home/claude/data/units_brig.txt',encoding='utf-8'):
 ARMW={'A01':'騎兵集団','A02':'騎兵第1旅団 (日本軍)','A03':'騎兵第2旅団 (日本軍)','A04':'騎兵第3旅団 (日本軍)','A05':'騎兵第4旅団 (日本軍)','A41':'第1戦車団 (日本軍)','A61':'海上機動旅団','A62':'海上機動旅団','A63':'海上機動旅団','A64':'海上機動旅団','A65':'機動第1旅団','A66':'船舶司令部','A54':'独立戦車第9旅団'}
 allids={d['id'] for d in divs}
 ARMROWS=[]
-for l in open('/home/claude/data/units_arm.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/units_arm.txt',encoding='utf-8'):
     l=l.rstrip('\n')
     if not l.strip() or l.startswith('#'):continue
     p=l.split('|');assert len(p)==12,(len(p),l)
@@ -156,7 +156,7 @@ for d in divs:
     if d['t'] not in('hq','brig'):
         for x in d['ob']: assert x[1] in ob['arm'] or True
 EV=[]
-for l in open('/home/claude/data/events.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/events.txt',encoding='utf-8'):
     l=l.strip()
     if not l or l.startswith('#'):continue
     p_=l.split('|');nm,s0,e0,pl,ds,desc=p_[:6];kk=p_[6] if len(p_)>6 else '作戦'
@@ -168,16 +168,16 @@ for l in open('/home/claude/data/events.txt',encoding='utf-8'):
     EV.append(dict(n=nm,s=ts,e=te,p=pl,d=ids,x=desc,k=kk))
 miss=[n for n in used if n not in REG]
 if miss: print('noregion',miss); sys.exit(1)
-ST=json.load(open('/home/claude/data/staff.json',encoding='utf-8'))
+ST=json.load(open(ROOT+'/data/staff.json',encoding='utf-8'))
 OT={}
-for l in open('/home/claude/data/hq_units.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/hq_units.txt',encoding='utf-8'):
     l=l.strip()
     if not l or l.startswith('#'):continue
     i,a0,b0,tx=l.split('|');ya,ma=map(int,a0.split('-'));yb,mb=map(int,b0.split('-'))
     OT.setdefault(i,[]).append([max(0,(ya-1931)*12+ma-9),(yb-1931)*12+mb-9+1,tx])
 
 RO=['司令官','参謀長','参謀副長','高級参謀','作戦主任参謀','作戦参謀','情報主任参謀','後方主任参謀','政策主任参謀','参謀']
-for l in open('/home/claude/data/staff_add.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/staff_add.txt',encoding='utf-8'):
     l=l.strip()
     if not l or l.startswith('#'):continue
     i_,ro,nm_,rk,a0,b0=l.split('|');ya,ma=map(int,a0.split('-'))
@@ -215,7 +215,7 @@ for d in divs:
         d['q']=QC[d['id']]
 # ---- 海上輸送の損害
 byid_={d['id']:d for d in divs}
-for l in open('/home/claude/data/sealoss.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/sealoss.txt',encoding='utf-8'):
     l=l.strip()
     if not l or l.startswith('#'):continue
     i_,ym_,kd,nm_,tx=l.split('|');y_,m_=map(int,ym_.split('-'));t_=(y_-1931)*12+m_-9
@@ -224,7 +224,7 @@ for l in open('/home/claude/data/sealoss.txt',encoding='utf-8'):
     d.setdefault('sl',[]).append([k[0],kd,nm_,tx])
 # ---- 主要鉄道
 RAIL=[]
-for l in open('/home/claude/data/rail.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/rail.txt',encoding='utf-8'):
     l=l.strip()
     if not l or l.startswith('#'):continue
     nm_,a0,b0,pts=l.split('|')
@@ -232,6 +232,6 @@ for l in open('/home/claude/data/rail.txt',encoding='utf-8'):
     te=999 if not b0 else (int(b0[:4])-1931)*12+int(b0[5:])-9
     RAIL.append(dict(n=nm_,s=max(0,ts),e=te,p=[[float(v) for v in q.split(',')] for q in pts.split(';')]))
 places={n:[P[n][0],P[n][1],REG[n]] for n in sorted(used)}
-json.dump({'ihq':json.load(open('/home/claude/data/ihq.json',encoding='utf-8')),'events':EV,'arm':ob['arm'],'divs':divs,'places':places,'regions':list(R.keys()),'rail':RAIL},open('/home/claude/data/data.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump({'ihq':json.load(open(ROOT+'/data/ihq.json',encoding='utf-8')),'events':EV,'arm':ob['arm'],'divs':divs,'places':places,'regions':list(R.keys()),'rail':RAIL},open(ROOT+'/data/data.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(divs),'divs',len(places),'places')
 from collections import Counter; print(Counter(d['t'] for d in divs))

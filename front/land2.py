@@ -1,8 +1,10 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import json,subprocess
 from shapely.geometry import shape,box,Polygon,MultiPolygon
 from shapely.ops import unary_union
 from shapely import affinity
-geo=json.loads(subprocess.check_output(['node','-e',"const t=require('/home/claude/work/node_modules/topojson-client');const w=require('/home/claude/work/node_modules/world-atlas/land-50m.json');process.stdout.write(JSON.stringify(t.feature(w,w.objects.land)))"]))
+geo=json.loads(subprocess.check_output(['node','-e',"const t=require(ROOT+'/template/node_modules/topojson-client');const w=require(ROOT+'/template/node_modules/world-atlas/land-50m.json');process.stdout.write(JSON.stringify(t.feature(w,w.objects.land)))"]))
 parts=[]
 def unwrap(r):
     out=[list(r[0])];off=0
@@ -32,6 +34,6 @@ for p in getattr(U,'geoms',[U]):
     for i in p.interiors:
         if Polygon(i).area>0.05: rings.append(' '.join(f'{round(x,2)},{round(y,2)}' for x,y in i.coords))
 s='|'.join(rings)
-open('/home/claude/work/land.txt','w').write(s)
+open(ROOT+'/template/land.txt','w').write(s)
 print(len(rings),len(s))
-import pickle;pickle.dump(unary_union(parts),open('/home/claude/front/land.pkl','wb'))
+import pickle;pickle.dump(unary_union(parts),open(ROOT+'/front/land.pkl','wb'))

@@ -1,7 +1,9 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import json,re
-d=json.load(open('/home/claude/raw/pages2.json'));P=d['pages']
-T3=open('/home/claude/raw/x_第三次兵備.txt').read()
-data=json.load(open('/home/claude/data/data.json'))
+d=json.load(open(ROOT+'/raw/pages2.json'));P=d['pages']
+T3=open(ROOT+'/raw/x_第三次兵備.txt').read()
+data=json.load(open(ROOT+'/data/data.json'))
 def clean(s):
     s=re.sub(r'<ref[^>]*/>','',s);s=re.sub(r'<ref.*?</ref>','',s,flags=re.S)
     s=re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]',r'\1',s);s=re.sub(r'\{\{[^{}]*\}\}','',s);s=re.sub(r"'''?",'',s);return s.strip()
@@ -63,7 +65,7 @@ for dv in data['divs']:
     for r in rows: r[2]=max(r[2],-1)
     out[i]=rows
     if not rows: miss.append(i)
-json.dump(out,open('/home/claude/data/cmd.json','w'),ensure_ascii=False)
+json.dump(out,open(ROOT+'/data/cmd.json','w'),ensure_ascii=False)
 print('missing',len(miss),miss)
 for k in ['2','13','27','109b','221','T1','F1','58','108','G']: print(k,out.get(k))
 # 近衛 tables
@@ -89,6 +91,6 @@ for k,rows in out.items():
         m.append(r)
     st=starts[k]
     out[k]=[r for r in m if r[3]>st]
-json.dump(out,open('/home/claude/data/cmd.json','w'),ensure_ascii=False)
+json.dump(out,open(ROOT+'/data/cmd.json','w'),ensure_ascii=False)
 print('G',out['G'][-4:],out['G1'],out['G3'])
 print(sum(1 for v in out.values() if v),'with data')

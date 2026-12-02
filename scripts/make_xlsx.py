@@ -1,13 +1,17 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import json,datetime
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
 from openpyxl.utils import get_column_letter
-D=json.load(open('/home/claude/data/data.json',encoding='utf-8'))
-F=json.load(open('/home/claude/front/front.json',encoding='utf-8'))
+D=json.load(open(ROOT+'/data/data.json',encoding='utf-8'))
+F=json.load(open(ROOT+'/front/front.json',encoding='utf-8'))
 divs=D['divs'];PL=D['places'];EV=D['events'];ARM=D['arm']
 GROUPS=[('本土（樺太・千島含む）',['内地','樺太・千島']),('朝鮮・台湾・沖縄',['朝鮮','沖縄・台湾']),('満洲',['満洲']),('華北・蒙疆',['華北・蒙疆']),('華中・華南',['華中','華南']),('東南アジア',['仏印・タイ','ビルマ','マレー・蘭印']),('フィリピン',['フィリピン']),('太平洋（南洋・ニューギニア・ソロモン）',['太平洋'])]
 R2G={r:g for g,rs in GROUPS for r in rs}
 TL={'inf':'歩兵師団','guard':'近衛師団','tank':'戦車師団','air':'飛行・航空師団','aa':'高射師団','edu':'教導飛行師団等','det':'支隊・派遣隊','brig':'独立混成旅団','hq':'軍司令部','arm':'騎兵・砲兵・戦車ほか'}
+QCAT={'jo':('常設師団',0),'kik':('戦車師団',0),'tok':('特設師団（1937〜38年）',0),'shin':('三単位の新設・改編師団（1937〜43年）',0),'hon':('本土で新設（1943〜44年）',1),'kido':('機動打撃師団（本土決戦）',1),'tosho':('島嶼守備隊などからの改編（1944〜45年）',2),'chian':('治安師団（中国・二旅団制）',2),'kon':('満洲・朝鮮の現地編成（1944〜45年）',3),'engan':('沿岸配備師団（本土決戦）',3)}
+QTIER=['1 野戦師団','2 新設・機動打撃','3 治安・島嶼改編','4 現地編成・沿岸配備']
 ARMK={'cav':'騎兵','art':'砲兵','tank':'戦車・機甲','eng':'工兵・船舶ほか'}
 HQK={'gen':'総軍','harmy':'方面軍','army':'軍','air':'航空軍'}
 def tl(d): return HQK[d['k']]+'司令部' if d['t']=='hq' else (ARMK[d['k']]+'の部隊' if d['t']=='arm' else TL[d['t']])
@@ -61,8 +65,8 @@ for d in divs:
     if d['t'] in('hq','brig','arm'):continue
     y,m=map(int,d['f'].split('-'))
     st='全滅・組織的戦闘終了' if d['ek']=='annihilated' else ('復員・廃止' if d['ek']=='disbanded' else '終戦時に存続')
-    rows.append([d['id'],d['n'],TL[d['t']],d['c'],datetime.date(y,m,1),d['b'],d['a'],d['fl'],st,byId[d['par']]['n'] if d.get('par') else None,d['s'],f"https://ja.wikipedia.org/wiki/{d['w'].replace(' ','_')}" if d['w'] else None])
-ws=sheet('師団一覧',['ID','名称','種別','通称号','編成年月','編成地','終戦時の上級部隊','終戦時所在','状態','派出元','主な戦歴・概要','Wikipedia'],rows,{'A':7,'B':26,'C':14,'D':9,'E':11,'F':12,'G':16,'H':24,'I':16,'J':16,'K':60,'L':40,'freeze':'C2'},first=True)
+    rows.append([d['id'],d['n'],TL[d['t']],d['c'],datetime.date(y,m,1),d['b'],d['a'],d['fl'],st,byId[d['par']]['n'] if d.get('par') else None,d['s'],f"https://ja.wikipedia.org/wiki/{d['w'].replace(' ','_')}" if d['w'] else None,QCAT[d['q']][0] if d.get('q') else None,QTIER[QCAT[d['q']][1]] if d.get('q') else None])
+ws=sheet('師団一覧',['ID','名称','種別','通称号','編成年月','編成地','終戦時の上級部隊','終戦時所在','状態','派出元','主な戦歴・概要','Wikipedia','編制区分','重みの段'],rows,{'A':7,'B':26,'C':14,'D':9,'E':11,'F':12,'G':16,'H':24,'I':16,'J':16,'K':60,'L':40,'M':30,'N':18,'freeze':'C2'},first=True)
 for r in ws.iter_rows(min_row=2,min_col=5,max_col=5):
     for c in r:c.number_format=MF
 for r in ws.iter_rows(min_row=2,min_col=11,max_col=11):
@@ -105,7 +109,7 @@ for r in ws.iter_rows(min_row=2,min_col=12,max_col=12):
     for c in r:c.alignment=Alignment(wrap_text=True,vertical='top')
 # 1e 連隊・支援部隊（読み取り第1弾）
 rows=[]
-for l in open('/home/claude/data/units_reg.txt',encoding='utf-8'):
+for l in open(ROOT+'/data/units_reg.txt',encoding='utf-8'):
     if l.startswith('#') or not l.strip():continue
     p=l.rstrip('\n').split('|');rows.append(p+[None]*(4-len(p)))
 ws=sheet('連隊・支援部隊',['兵科','部隊','上級部隊の推移（1944年8月以降）','備考'],rows,{'A':12,'B':22,'C':70,'D':36,'freeze':'C2'})
@@ -224,10 +228,11 @@ notes=[
  ['2026年12月の照合：アジア歴史資料センター所蔵の「主要部隊略歴表（師団の部）」（Ref.C13070925700）で本土決戦期の師団の所在を、「主要部隊長参謀一覧表 昭和20年3月」で師団長・参謀長を、「主要部隊略歴表（旅団の部）昭和20年8月15日現在」（Ref.C12121058800ほか3冊）で独立混成旅団の編成年月と作戦場所を確かめ、食い違いを直しました。略歴表の編成年月が手元の値より遅い場合は改編の日付である可能性があるため、手元の値を残しています。'],
  ['「連隊・支援部隊」は、アジア歴史資料センター所蔵の「単一部隊概見表 昭和19年8月以降」（Ref.C12121069700・C12121069800）の手書きの表から、師団に属さない連隊の上級部隊の推移を読み取ったものです。この表には部隊の所在地が書かれていないため、地図には載せていません。読み取りの途中で、いまは戦車・独立野砲兵・独立山砲兵・野戦重砲兵の連隊の一部です。判読に自信の持てない行は入れていません。'],
  ['「騎兵・砲兵・戦車ほか」は、師団に属さない旅団・団級の部隊（騎兵集団と騎兵第1〜第4旅団、野戦重砲兵旅団と軍砲兵、戦車団・教導戦車旅団・独立戦車第1〜第9旅団、海上機動第1〜第4旅団・機動第1旅団・船舶司令部、ほかに樺太混成旅団を独立混成旅団の表に追加）です。1945年まで残った部隊はアジア歴史資料センター所蔵の「主要部隊略歴表（旅団の部）」（Ref.C12121059500〜C12121059900）で編成と作戦場所を確かめ、日中戦争期の動員・復員は「支那事変動員部隊調査表」（Ref.C12121076300〜C12121076800）、第1〜第12砲兵司令部の編成と隷属の移り変わりは「単一部隊概見表 昭和19年8月以降」（Ref.C12121069700）、本土での所在は「陸軍部隊（主として内地）調査表」（Ref.C12121073000ほか）で確かめました。所在の細かな移り変わりは日本語版Wikipediaの部隊・連隊記事と作戦の戦闘序列から組み立てています。砲兵は旅団級の記録が乏しく、解隊時期を推定したものは概要にその旨を書いています。「司令官・参謀」には旅団長・団長・司令官の行も加えました。'],
+ ['「師団一覧」の「編制区分」は、黄力民「日本陸軍師団組建与編組分類」による編成の経緯の分類を10区分にまとめ、地図の濃淡のために4段（重みの段）に束ねたものです。実際の戦力を測ったものではなく、損耗による変化も反映していません。地図には、輸送中に大損害を受けた海上移動（竹一船団・ビスマルク海海戦・松輸送・ヒ81船団・富山丸など12件）と、主要鉄道の概略も載せています。第3軍の歴代司令官・参謀長は日本語版Wikipedia「第3軍 (日本軍)」の表によりました。'],
 ]
 for n in notes:ws.append(n)
 ws['A1'].font=Font(bold=True,size=12);ws.column_dimensions['A'].width=110
 for r in ws.iter_rows(min_row=2):
     for c in r:c.alignment=Alignment(wrap_text=True,vertical='top')
-wb.save('/home/claude/xlsx/rikugun_shidan_1931-1945.xlsx')
-import os;print(os.path.getsize('/home/claude/xlsx/rikugun_shidan_1931-1945.xlsx'))
+wb.save(ROOT+'/docs/rikugun_shidan_1931-1945.xlsx')
+import os;print(os.path.getsize(ROOT+'/docs/rikugun_shidan_1931-1945.xlsx'))

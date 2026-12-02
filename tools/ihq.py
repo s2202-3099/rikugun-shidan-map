@@ -1,7 +1,9 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import re,json,sys,io,contextlib
-sys.path.insert(0,'/home/claude/scripts')
+sys.path.insert(0,ROOT+'/scripts')
 with contextlib.redirect_stdout(io.StringIO()): import staff as S
-R='/home/claude/raw/ihq/'
+R=ROOT+'/raw/ihq/'
 def rd(f):return open(R+f,encoding='utf-8').read()
 def pre(t):
     t=re.sub(r'<br\s*/?>',' ',t);t=re.sub(r'\{\{0\}\}','',t)
@@ -57,7 +59,7 @@ MAN={('参謀本部','参謀次長'):[('二宮治重','中将','1930-12','1932-0
 for (o,p),rows in MAN.items():add(o,p,[[n,r,ym(a),ym(b)] for n,r,a,b in rows])
 ORD=['参謀総長','参謀次長','第1部長（作戦）','作戦課長','陸軍大臣','陸軍次官','軍務局長','人事局長','兵務局長','教育総監','陸軍航空総監']
 P.sort(key=lambda x:(ORD.index(x[1]),x[4]))
-json.dump(P,open('/home/claude/data/ihq.json','w'),ensure_ascii=False)
+json.dump(P,open(ROOT+'/data/ihq.json','w'),ensure_ascii=False)
 import collections;print(collections.Counter(p[1] for p in P))
 f=lambda t:'以前' if t<0 else ('終戦' if t>=168 else f"{1931+(8+t)//12}-{(8+t)%12+1:02d}")
 for p in P:

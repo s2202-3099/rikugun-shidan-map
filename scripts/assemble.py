@@ -1,7 +1,9 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import json, shutil
-t = open('/home/claude/work/template.html', encoding='utf-8').read()
-data = open('/home/claude/data/data.json', encoding='utf-8').read()
-land = open('/home/claude/work/land.txt').read()
+t = open(ROOT+'/template/template.html', encoding='utf-8').read()
+data = open(ROOT+'/data/data.json', encoding='utf-8').read()
+land = open(ROOT+'/template/land.txt').read()
 D = json.loads(data)
 n = sum(1 for d in D['divs'] if d['t'] not in ('det','hq','brig','arm'))
 nh = sum(1 for d in D['divs'] if d['t']=='hq'); nb = sum(1 for d in D['divs'] if d['t']=='brig'); na = sum(1 for d in D['divs'] if d['t']=='arm')
@@ -9,9 +11,11 @@ t = t.replace('const DATA=__DATA__;', 'const DATA=window.DATA;').replace('const 
 t = t.replace('<script>__THREE__</script>',
               '<script src="three.min.js"></script><script src="land.js"></script><script src="land10.js" defer></script><script src="front.js"></script><script src="data.js"></script>')
 assert '__' not in t.replace('__proto__', '')
-open('/home/claude/work/site/index.html', 'w', encoding='utf-8').write(t)
-open('/home/claude/work/site/land.js', 'w').write('window.LAND="' + land + '";')
-open('/home/claude/work/site/data.js', 'w', encoding='utf-8').write('window.DATA=' + data + ';')
-open('/home/claude/work/site/front.js', 'w', encoding='utf-8').write('window.FRONT=' + open('/home/claude/front/front.json', encoding='utf-8').read() + ';')
-open('/home/claude/work/site/land10.js','w').write('window.LAND10="'+open('/home/claude/work/land10.txt').read()+'";');shutil.copy('/home/claude/work/node_modules/three/build/three.min.js', '/home/claude/work/site/three.min.js')
+open(ROOT+'/docs/index.html', 'w', encoding='utf-8').write(t)
+open(ROOT+'/docs/land.js', 'w').write('window.LAND="' + land + '";')
+open(ROOT+'/docs/data.js', 'w', encoding='utf-8').write('window.DATA=' + data + ';')
+open(ROOT+'/docs/front.js', 'w', encoding='utf-8').write('window.FRONT=' + open(ROOT+'/front/front.json', encoding='utf-8').read() + ';')
+open(ROOT+'/docs/land10.js','w').write('window.LAND10="'+open(ROOT+'/template/land10.txt').read()+'";')
+_t=ROOT+'/template/node_modules/three/build/three.min.js'
+if _os.path.exists(_t): shutil.copy(_t, ROOT+'/docs/three.min.js')  # npm install 済みなら three.js を更新
 print(len(t))

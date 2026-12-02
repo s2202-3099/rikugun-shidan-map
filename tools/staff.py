@@ -1,8 +1,10 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import json,re
-AP=json.load(open('/home/claude/raw/army_pages.json'))
-AP['南方軍']=open('/home/claude/raw/nanpo.txt',encoding='utf-8').read()
-AP['緬甸方面軍']=open('/home/claude/raw/burma.txt',encoding='utf-8').read()
-D=json.load(open('/home/claude/data/data.json'))
+AP=json.load(open(ROOT+'/raw/army_pages.json'))
+AP['南方軍']=open(ROOT+'/raw/nanpo.txt',encoding='utf-8').read()
+AP['緬甸方面軍']=open(ROOT+'/raw/burma.txt',encoding='utf-8').read()
+D=json.load(open(ROOT+'/data/data.json'))
 HQ=[d for d in D['divs'] if d['t']=='hq']
 ALIAS={'南方軍':'南方軍','第14軍':'第14方面軍 (日本軍)','関東防衛軍':'第44軍 (日本軍)','ビルマ方面軍':'緬甸方面軍','印度支那駐屯軍':'第38軍 (日本軍)',
  '泰国駐屯軍':'第18方面軍 (日本軍)','ボルネオ守備軍':'第37軍 (日本軍)','上海派遣軍':'上海派遣軍','第2軍':'第2軍 (日本軍)','北方軍':'北部軍 (日本軍)'}
@@ -137,14 +139,14 @@ for d in HQ:
         if d['e'] is not None:e=min(e,d['e'])
         res[d['id']].insert(0,[r[0],r[1],r[2],max(-1,s0),e])
 # divisions: 参謀長
-DP=json.load(open('/home/claude/raw/pages2.json'))['pages']
+DP=json.load(open(ROOT+'/raw/pages2.json'))['pages']
 nd=0
 for d in D['divs']:
     if d['t'] in('hq','brig') or not d['w'] or d['w'] not in DP:continue
     t0,t1=life(d)
     rows=pick(parse(DP[d['w']]),t0,t1,lambda x:x['role']=='参謀長')
     res[d['id']]=rows;nd+=bool(rows)
-json.dump(res,open('/home/claude/data/staff.json','w'),ensure_ascii=False)
+json.dump(res,open(ROOT+'/data/staff.json','w'),ensure_ascii=False)
 emp=[d['n'] for d in HQ if not any(r[0]=='司令官' for r in res[d['id']])]
 print('no commander',len(emp),emp,'divs with CoS',nd)
 import collections;print(collections.Counter(r[0] for v in res.values() for r in v))

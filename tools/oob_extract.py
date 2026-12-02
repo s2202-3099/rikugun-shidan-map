@@ -1,6 +1,8 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import json,re
-d=json.load(open('/home/claude/raw/pages2.json'));P=d['pages']
-data=json.load(open('/home/claude/data/data.json'))
+d=json.load(open(ROOT+'/raw/pages2.json'));P=d['pages']
+data=json.load(open(ROOT+'/data/data.json'))
 def clean(s):
     s=re.sub(r'<ref[^>]*/>','',s);s=re.sub(r'<ref.*?</ref>','',s,flags=re.S)
     s=re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]',r'\1',s);s=re.sub(r'\{\{[^{}]*\}\}','',s);s=re.sub(r"'''?",'',s);return s
@@ -16,5 +18,5 @@ for dv in data['divs']:
         if re.search(ARMY,s) and re.search(r'19[34]\d年|昭和\d+年',s) and re.search(r'編入|隷下|戦闘序列|指揮下|属し|属す|配属|転属|編合|移る|移り|入る|入り',s) and not re.search('師団長|参謀長',s[:12]):
             hits.append(re.sub(r'\s+',' ',s.strip(' *:#'))[:160])
     out.append(f"■{dv['id']} {dv['n']} 終:{dv['a']}\n  "+' / '.join(hits)[:900])
-open('/home/claude/data/oob_dump.txt','w').write('\n'.join(out))
+open(ROOT+'/data/oob_dump.txt','w').write('\n'.join(out))
 print(sum(len(x) for x in out))

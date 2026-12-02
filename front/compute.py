@@ -1,5 +1,7 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import sys,json
-sys.path.insert(0,'/home/claude/front')
+sys.path.insert(0,ROOT+'/front')
 from chunks import C,PERIM
 from shapely.geometry import Polygon,MultiPolygon,shape,LineString,box
 from shapely.ops import unary_union
@@ -13,7 +15,7 @@ for cid,lab,s,e,k,poly in C:
     if not P.is_valid: print('INVALID',cid); P=P.buffer(0)
     ch.append(dict(id=cid,n=lab,s=mi(s),e=(mi(e) if e else 999),k=k,p=[[round(x,2),round(y,2)] for x,y in poly],g=P))
 import pickle
-L=pickle.load(open('/home/claude/front/land.pkl','rb')).intersection(box(85,-16,182,58))
+L=pickle.load(open(ROOT+'/front/land.pkl','rb')).intersection(box(85,-16,182,58))
 # states
 def state(t): return tuple(c['id'] for c in ch if c['s']<=t<c['e'])
 states=[];prev=None
@@ -39,4 +41,4 @@ for t,st in states:
 out=dict(chunks=[{k:c[k] for k in('id','n','s','e','k','p')} for c in ch],
  perim=[dict(id=i,n=n,s=mi(s),e=mi(e),p=[[x,y] for x,y in p]) for i,n,s,e,p in PERIM],fronts=fronts)
 js=json.dumps(out,ensure_ascii=False,separators=(',',':'))
-open('/home/claude/front/front.json','w').write(js);print(len(js))
+open(ROOT+'/front/front.json','w').write(js);print(len(js))

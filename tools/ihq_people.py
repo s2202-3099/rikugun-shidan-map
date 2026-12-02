@@ -1,5 +1,7 @@
+import os as _os
+ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
 import re,glob,os,json,sys
-sys.path.insert(0,'/home/claude/scripts')
+sys.path.insert(0,ROOT+'/scripts')
 ERA={'明治':1867,'大正':1911,'昭和':1925}
 def era(t):
     t=re.sub(r'(明治|大正|昭和)元年',lambda m:m.group(1)+'1年',t)
@@ -14,7 +16,7 @@ NEG=r'関東軍|支那派遣軍|南方軍|総軍|方面軍|軍参謀|教育総�
 APPT=r'(長|官|参謀|司令|附|部員|課員|待命|予備役|班長|監|校|大臣|総裁|総督|顧問|議官|団|隊|師団|軍)'
 def mi(y,m):return (y-1931)*12+m-9
 out=[]
-for f in sorted(glob.glob('/home/claude/raw/ihq/p/*.txt')):
+for f in sorted(glob.glob(ROOT+'/raw/ihq/p/*.txt')):
     who=os.path.basename(f)[:-4]
     t=era(clean(open(f,encoding='utf-8').read()))
     lines=t.split('\n');Y=None;ev=[]
