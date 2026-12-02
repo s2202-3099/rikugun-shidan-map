@@ -364,11 +364,11 @@ const HQK={gen:'総軍',harmy:'方面軍',army:'軍',air:'航空軍'};const HQR=
 const tlabel=d=>d.t==='hq'?HQK[d.k]+'司令部':d.t==='arm'?ARMK[d.k]+'の部隊':TLABEL[d.t];
 const EVS=DATA.events,ARM=DATA.arm,IHQ=DATA.ihq||[];
 const byId={};
-const EVENTS=[
- [0,'満洲事変'],[4,'第一次上海事変'],[17,'熱河作戦'],[53,'二・二六事件'],[70,'盧溝橋事件・日中戦争'],[71,'第二次上海事変'],[75,'南京攻略戦'],
- [80,'徐州会戦'],[85,'武漢・広東攻略'],[92,'ノモンハン事件'],[108,'北部仏印進駐'],[118,'南部仏印進駐・関特演'],[123,'太平洋戦争開戦'],
- [131,'ガダルカナル島の戦い'],[150,'インパール作戦'],[151,'大陸打通作戦'],[153,'サイパンの戦い'],[157,'レイテ島の戦い'],
- [161,'硫黄島の戦い・本土決戦兵備'],[163,'沖縄戦'],[167,'ソ連対日参戦・終戦']
+const EVENTS=[ // [開始, 見出し, 終了]：見出しは開始から終了の月まで出す
+ [0,'満洲事変',5],[4,'第一次上海事変',8],[17,'熱河作戦',20],[53,'二・二六事件',53],[70,'盧溝橋事件・日中戦争',70],[71,'第二次上海事変',74],[75,'南京攻略戦',76],
+ [80,'徐州会戦',81],[85,'武漢・広東攻略',86],[92,'ノモンハン事件',96],[108,'北部仏印進駐',108],[118,'南部仏印進駐・関特演',120],[123,'太平洋戦争開戦・南方作戦',128],
+ [131,'ガダルカナル島の戦い',137],[150,'インパール作戦',154],[151,'大陸打通作戦',159],[153,'サイパンの戦い',154],[157,'レイテ島の戦い',159],
+ [161,'硫黄島の戦い・本土決戦兵備',162],[163,'沖縄戦',165],[167,'ソ連対日参戦・終戦',167]
 ];
 const divs=DATA.divs;
 const FR=window.FRONT;
@@ -455,7 +455,7 @@ const stEra=document.querySelector('#stamp .era'),stAd=document.querySelector('#
 function updateStamp(){drawQChart();const t=Math.round(S.t);const [y,m]=ym(t);stEra.textContent=eraStr(t);
  let n=0;for(const d of divs) if(visibleType(d)&&stateAt(d,t))n++;
  stAd.textContent=`${y}年${m}月 ・ 表示中 ${n} 個`;
- let ev=null;for(const e of EVENTS) if(e[0]<=t)ev=e;stEv.textContent=ev&&t-ev[0]<=14?ev[1]:'';}
+ let ev=null;const tm=Math.floor(t);for(const e of EVENTS) if(e[0]<=tm&&tm<=e[2])ev=e;stEv.textContent=ev?ev[1]:'';}
 
 // ---- slider & play
 const slider=document.getElementById('slider'),play=document.getElementById('play'),speedB=document.getElementById('speed');
