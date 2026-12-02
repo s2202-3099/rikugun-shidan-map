@@ -703,7 +703,7 @@ document.querySelectorAll('#listView .seg button').forEach(b=>b.onclick=()=>{lis
   const o=sortSel.options;if(listMode==='ops'){o[0].text='年代順';o[1].text='参加部隊の多い順';o[2].text='地域順'}else{o[0].text='番号順';o[1].text='編成順';o[2].text='現在地域順'}
   renderList(true)});
 // 地図に出さない連隊・支援部隊（所在地の記録がなく、上級部隊の移り変わりだけが分かるもの）
-const REGS=DATA.regs||[];const RKIND=['戦車','独立野砲兵','独立山砲兵','野戦重砲兵','鉄道','船舶','船舶工兵','海上挺進','兵站病院','野戦予備病院'];
+const REGS=DATA.regs||[];const RKIND=['戦車','独立野砲兵','独立山砲兵','野戦重砲兵','鉄道','停車場司令部','船舶','船舶工兵','海上挺進','兵站病院','野戦予備病院'];
 const HQNAMES=Object.keys(HQBY).sort((a,b)=>b.length-a.length);const HQRE=new RegExp('('+HQNAMES.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function linkArmies(t){return esc(t).replace(HQRE,m=>`<button class="alink" data-i="${HQBY[m].i}">${m}</button>`)}
