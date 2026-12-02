@@ -65,8 +65,8 @@ for d in divs:
     if d['t'] in('hq','brig','arm'):continue
     y,m=map(int,d['f'].split('-'))
     st='全滅・組織的戦闘終了' if d['ek']=='annihilated' else ('復員・廃止' if d['ek']=='disbanded' else '終戦時に存続')
-    rows.append([d['id'],d['n'],TL[d['t']],d['c'],datetime.date(y,m,1),d['b'],d['a'],d['fl'],st,byId[d['par']]['n'] if d.get('par') else None,d['s'],f"https://ja.wikipedia.org/wiki/{d['w'].replace(' ','_')}" if d['w'] else None,QCAT[d['q']][0] if d.get('q') else None,QTIER[QCAT[d['q']][1]] if d.get('q') else None])
-ws=sheet('師団一覧',['ID','名称','種別','通称号','編成年月','編成地','終戦時の上級部隊','終戦時所在','状態','派出元','主な戦歴・概要','Wikipedia','編制区分','重みの段'],rows,{'A':7,'B':26,'C':14,'D':9,'E':11,'F':12,'G':16,'H':24,'I':16,'J':16,'K':60,'L':40,'M':30,'N':18,'freeze':'C2'},first=True)
+    rows.append([d['id'],d['n'],TL[d['t']],d['c'],datetime.date(y,m,1),d['b'],d['a'],d['fl'],st,byId[d['par']]['n'] if d.get('par') else None,d['s'],f"https://ja.wikipedia.org/wiki/{d['w'].replace(' ','_')}" if d['w'] else None,QCAT[d['q']][0] if d.get('q') else None,QTIER[QCAT[d['q']][1]] if d.get('q') else None,'、'.join(f"{ym(a[0]).strftime('%Y-%m')}〜{'終戦・消滅まで' if a[1]>=168 else ym(a[1]).strftime('%Y-%m')+'に再建'}（{a[2]}）" for a in d.get('at',[])) or None])
+ws=sheet('師団一覧',['ID','名称','種別','通称号','編成年月','編成地','終戦時の上級部隊','終戦時所在','状態','派出元','主な戦歴・概要','Wikipedia','編制区分','重みの段','大損害で一段薄く表示する期間'],rows,{'O':50,'A':7,'B':26,'C':14,'D':9,'E':11,'F':12,'G':16,'H':24,'I':16,'J':16,'K':60,'L':40,'M':30,'N':18,'freeze':'C2'},first=True)
 for r in ws.iter_rows(min_row=2,min_col=5,max_col=5):
     for c in r:c.number_format=MF
 for r in ws.iter_rows(min_row=2,min_col=11,max_col=11):

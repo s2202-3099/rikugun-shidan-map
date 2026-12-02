@@ -215,6 +215,15 @@ for d in divs:
     if d['t'] in('inf','guard','tank'):
         assert d['id'] in QC,('no quality',d['id'])
         d['q']=QC[d['id']]
+# ---- 大損害で濃さを一段下げる期間
+_byid={d['id']:d for d in divs}
+for l in open(ROOT+'/data/attrition.txt',encoding='utf-8'):
+    l=l.strip()
+    if not l or l.startswith('#'):continue
+    i_,a0,b0,why=l.split('|')
+    ts=(int(a0[:4])-1931)*12+int(a0[5:])-9;te=999 if not b0 else (int(b0[:4])-1931)*12+int(b0[5:])-9
+    assert _byid[i_].get('q'),('attrition on unit without quality',i_)
+    _byid[i_].setdefault('at',[]).append([ts,te,why])
 # ---- 海上輸送の損害
 byid_={d['id']:d for d in divs}
 for l in open(ROOT+'/data/sealoss.txt',encoding='utf-8'):
