@@ -1,13 +1,14 @@
 import os as _os
 ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # リポジトリの最上位
-import json, shutil
+import json, shutil, sys
+sys.path.insert(0, ROOT+'/scripts'); from version import version
 t = open(ROOT+'/template/template.html', encoding='utf-8').read()
 data = open(ROOT+'/data/data.json', encoding='utf-8').read()
 land = open(ROOT+'/template/land.txt').read()
 D = json.loads(data)
 n = sum(1 for d in D['divs'] if d['t'] not in ('det','hq','brig','arm'))
 nh = sum(1 for d in D['divs'] if d['t']=='hq'); nb = sum(1 for d in D['divs'] if d['t']=='brig'); na = sum(1 for d in D['divs'] if d['t']=='arm')
-t = t.replace('const DATA=__DATA__;', 'const DATA=window.DATA;').replace('const LAND="__LAND__";', '').replace('__NE__', str(len(D['events']))).replace('__NH__', str(nh)).replace('__NB__', str(nb)).replace('__NA__', str(na)).replace('__NR__', str(len(D.get('regs',[])))).replace('__N__', str(n))
+t = t.replace('const DATA=__DATA__;', 'const DATA=window.DATA;').replace('const LAND="__LAND__";', '').replace('__NE__', str(len(D['events']))).replace('__NH__', str(nh)).replace('__NB__', str(nb)).replace('__NA__', str(na)).replace('__NR__', str(len(D.get('regs',[])))).replace('__N__', str(n)).replace('__VER__', version())
 t = t.replace('<script>__THREE__</script>',
               '<script src="three.min.js"></script><script src="land.js"></script><script src="land10.js" defer></script><script src="front.js"></script><script src="data.js"></script>')
 assert '__' not in t.replace('__proto__', '')
