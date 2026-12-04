@@ -86,6 +86,8 @@ canvas{display:block;touch-action:none}
 #dock{border-top:1px solid var(--line);background:var(--sea);padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:grid;gap:6px}
 .trow{display:flex;align-items:center;gap:10px}
 #play{width:40px;height:40px;border-radius:50%;border:1px solid var(--brass);background:none;color:var(--brass);font-size:15px;flex:none}
+.step{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink-2);font-size:17px;line-height:1;padding:0 0 2px;flex:none}
+.step:hover{color:var(--brass);border-color:var(--brass)}
 #speed{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--ink-2);flex:none}
 .sliderwrap{position:relative;flex:1;height:40px}
 #slider{position:absolute;inset:0;width:100%;margin:0;background:none;-webkit-appearance:none;appearance:none;z-index:2}
@@ -277,7 +279,9 @@ ol.track li.loss b{font-weight:600}
   </main>
   <div id="dock">
     <div class="trow">
+      <button class="step" id="stepB" aria-label="1か月戻る" title="1か月戻る（←キー）">‹</button>
       <button id="play" aria-label="再生">▶</button>
+      <button class="step" id="stepF" aria-label="1か月進む" title="1か月進む（→キー）">›</button>
       <div class="sliderwrap"><div id="ticks"><div class="rail"></div></div><input type="range" id="slider" min="0" max="167" step="1" value="0" aria-label="年月"></div>
       <button id="speed" aria-label="再生速度">×1</button>
     </div>
@@ -305,7 +309,7 @@ ol.track li.loss b{font-weight:600}
 <div id="about" role="dialog" aria-label="このページについて"><div class="box">
   <h2>このページについて</h2>
   <p>満洲事変（1931年9月）から終戦（1945年8月）までの日本陸軍の師団 __N__ 個について、師団司令部の概略の所在を月単位でたどれるようにしたものです。あわせて軍・方面軍の司令部、独立混成旅団、騎兵・砲兵・戦車などの旅団・団級の部隊も載せています。歩兵師団（近衛を含む）のほか、戦車・高射・飛行の各師団、挺進集団、教導飛行師団などを収めています。新しく編成した部隊は、編成した月には編成地に置き、戦地や配備先へは翌月以降に移したことにしています（同じ月のうちに移った部隊も、地図では1か月遅れて動きます）。</p>
-  <p><b>地図</b>は年月スライダーの時点の所在、<b>立体</b>は地図を床に置いて時間を上へ積み上げた時空図で、線の一本が一個師団の軌跡です。線の色は、その時点で師団がいた地域を表します。<b>一覧</b>から師団を選ぶと、編成・最終上級部隊・終戦時所在・所在の推移が出ます。</p>
+  <p><b>地図</b>は年月スライダーの時点の所在、<b>立体</b>は地図を床に置いて時間を上へ積み上げた時空図で、線の一本が一個師団の軌跡です。線の色は、その時点で師団がいた地域を表します。再生ボタンの両脇の「‹ ›」（パソコンでは ← → キーでも）で1か月ずつ動かせ、速度ボタンで ×0.05（約7秒で1か月）から ×4 まで再生の速さを変えられます。<b>一覧</b>から師団を選ぶと、編成・最終上級部隊・終戦時所在・所在の推移が出ます。</p>
   <p>所在は主要な移動だけを拾った概略で、隷下部隊の分遣や細かな転戦は省いています。日付や地点は資料によって異同があり、誤りを含む可能性があります。研究に使う場合は原典で確認してください。</p>
   <p><b>編制</b>タブは、選んだ年月に各師団がどの軍・方面軍の下にいたかを樹形図で示します。名前の横の「地図で見る」で、その隷下だけを地図と立体に出せます。上級部隊の推移はWikipediaの記事本文と一般的な戦史から組み立てた概略で、軍と方面軍の上下関係も主要な改編だけを反映しています。師団の詳細には、歴代師団長と歴代参謀長（各記事の「歴代師団長」「歴代参謀長」節から抽出）、派出した支隊、参加した作戦も載せました。<b>支隊・派遣隊</b>は元の師団から枝分かれする白抜きの点と破線、<b>作戦・戦闘</b>（__NE__件）は期間中だけ地図に出る金色の印で示します。一覧タブの「作戦・戦闘」に切り替えると、年代順・地域順に並べたり、部隊名や地名で探したりできます。</p>
   <p><b>軍・方面軍</b>（__NH__個）は司令部の所在を旗の印で、<b>独立混成旅団</b>（__NB__個）は六角形の印で示します。旗は棒の根元が所在地で、四角い旗が総軍、燕尾の旗が方面軍・軍・航空軍です。司令部を選ぶと、その年月に直轄していた部隊と、歴代の司令官・参謀長・参謀副長・高級参謀などが一覧できます。人事は日本語版Wikipediaの各軍の記事の人事節から抽出し、関東軍・小笠原兵団・パラオ地区集団の司令官は一般的な戦史から補いました。台湾軍・支那駐屯軍のように師団を持たない時期がある軍には、連隊や守備隊など師団・旅団以外の主な部隊を書き添えました。編制タブの「大本営」の行にある「陸軍中央の人事」からは、参謀本部・陸軍省・教育総監部・航空総監部の歴代の要職者を年月に合わせて見られます。旅団から師団に改編されたものは、旅団と師団の詳細の間を行き来できます。軍司令部の所在は主な移転だけを拾った概略です。独立混成旅団は日本語版Wikipediaに個別記事がほとんどないため、英語版Wikipediaの旅団一覧（Madejの資料に基づく）と一般的な戦史から組み立てており、所在や上級部隊の精度は師団より落ちます。第41・42・63・74・93・94・99・104・106・110・111旅団は所在を確かめられず収録していません。</p>
@@ -464,10 +468,13 @@ function updateStamp(){drawQChart();const t=Math.round(S.t);const [y,m]=ym(t);st
 const slider=document.getElementById('slider'),play=document.getElementById('play'),speedB=document.getElementById('speed');
 slider.oninput=()=>{S.t=+slider.value;stop();render()};
 play.onclick=()=>{S.playing?stop():start()};
-const SPEEDS=[0.1,0.25,0.5,0.75,1,2,4];speedB.onclick=()=>{S.speed=SPEEDS[(SPEEDS.indexOf(S.speed)+1)%SPEEDS.length];speedB.textContent='×'+S.speed};
+const SPEEDS=[0.05,0.1,0.25,0.5,0.75,1,2,4];speedB.onclick=()=>{S.speed=SPEEDS[(SPEEDS.indexOf(S.speed)+1)%SPEEDS.length];speedB.textContent='×'+S.speed};
 let lastTs=0;
 function start(){if(S.t>=TMAX)S.t=0;S.playing=true;play.textContent='❚❚';play.setAttribute('aria-label','一時停止');lastTs=performance.now();requestAnimationFrame(tick)}
 function stop(){S.playing=false;writeHash();play.textContent='▶';play.setAttribute('aria-label','再生')}
+// 1か月ずつ進める・戻す（再生中なら止める）。ボタンと ← → キーで使う
+function step(d){if(S.playing)stop();S.t=Math.max(0,Math.min(TMAX,Math.round(S.t)+d));slider.value=S.t;render();writeHash()}
+document.getElementById('stepB').onclick=()=>step(-1);document.getElementById('stepF').onclick=()=>step(1);
 function tick(ts){if(!S.playing)return;const dt=Math.min(.1,(ts-lastTs)/1000);lastTs=ts;S.t=Math.min(TMAX,S.t+dt*3*S.speed);slider.value=Math.round(S.t);render();if(S.t>=TMAX){stop();return}requestAnimationFrame(tick)}
 
 // ================= 2D MAP =================
@@ -937,7 +944,7 @@ document.getElementById('pillClear').onclick=()=>{S.sel=null;render()};
 document.getElementById('aboutBtn').onclick=()=>document.getElementById('about').classList.add('open');
 document.getElementById('aboutClose').onclick=()=>document.getElementById('about').classList.remove('open');
 document.getElementById('about').onclick=e=>{if(e.target.id==='about')e.currentTarget.classList.remove('open')};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){S.t=Math.min(TMAX,Math.round(S.t)+1);slider.value=S.t;render()}else if(e.key==='ArrowLeft'){S.t=Math.max(0,Math.round(S.t)-1);slider.value=S.t;render()}else if(e.key===' '){e.preventDefault();S.playing?stop():start()}else if(e.key==='Escape'){sheet.classList.remove('open');document.getElementById('about').classList.remove('open')}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){step(1)}else if(e.key==='ArrowLeft'){step(-1)}else if(e.key===' '){e.preventDefault();S.playing?stop():start()}else if(e.key==='Escape'){sheet.classList.remove('open');document.getElementById('about').classList.remove('open')}});
 // ---- URL（見ている状態を共有する）
 const LCODE={sphere:'s',ev:'e',rail:'r',loss:'l',qual:'q',chart:'c',names:'n'};
 const PAGES_URL='https://s2202-3099.github.io/rikugun-shidan-map/docs/';
