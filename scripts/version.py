@@ -6,7 +6,8 @@ import subprocess, datetime, os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JST=datetime.timezone(datetime.timedelta(hours=9))
 def git(*a):
-    return subprocess.check_output(['git',*a],cwd=ROOT,text=True).strip()
+    # 先頭の空白は status の列の一部なので、末尾だけ落とす
+    return subprocess.check_output(['git',*a],cwd=ROOT,text=True).rstrip()
 def version():
     try:
         n=int(git('rev-list','--count','HEAD'))
